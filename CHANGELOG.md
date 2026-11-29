@@ -30,3 +30,4 @@
 - 2026-11-26: TikTok pixel fix — ttq.load now uses pixel CODE DB0NFM3C77U16D14K880 (was pixel ID 7692558098648547380, which never loaded).
 - 2026-11-26: models 26-11 form — phone placeholder 'رقم الهاتف', button 'اطلب الآن' (was 'أكد الطلب').
 - 2026-11-26: Stéphano + GS099 forms — phone placeholder without (06 / 07), button 'اطلب الآن' / 'Commander maintenant'; 06/07 validation kept.
+- 2026-11-29: Added GS376 A/B test — 3 pages (1 Darija + 2 Fousha) from Desktop "BOTTINE GS376\GS376 3 pages produit", one link #gs376 (rotates), page links #m29/gs376/<DA1|FU1|FU2>, color Noir, sizes 39-44, price 450 / 750, admin tab "🧪 Test GS376". New files only (LandingM29.jsx, m29dims.js); existing m26 models/prices untouched.
