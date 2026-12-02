@@ -408,6 +408,10 @@ const LP2_CAMPAIGNS = {
 ;['gs376'].forEach(m => {
   LP2_CAMPAIGNS['m29-' + m] = ['DA1', 'FU1', 'FU2']
 })
+// GS058: 4 pages (all Darija), one link #gs058, price 420 / 690
+;['gs058'].forEach(m => {
+  LP2_CAMPAIGNS['d01-' + m] = ['P1', 'P2', 'P3', 'P4']
+})
 if (!fs.existsSync(LP2_FILE)) writeJSON(LP2_FILE, { campaigns: {} })
 const lp2Read = () => readJSON(LP2_FILE, { campaigns: {} })
 const lp2Camp = (data, c) => {
