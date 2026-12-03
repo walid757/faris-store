@@ -246,6 +246,14 @@ export default function AdminPage({ onBack, onThemeChange }) {
             borderRadius: 10, fontFamily: 'Inter,sans-serif', fontWeight: 600 }}>
           🧪 Test GS058
         </button>
+        <button onClick={() => setTab('d03')}
+          style={{ padding: '8px 14px', fontSize: 12, cursor: 'pointer',
+            background: tab === 'd03' ? `linear-gradient(135deg,${T},#0d3d4a)` : 'transparent',
+            color: tab === 'd03' ? 'white' : '#475569',
+            border: tab === 'd03' ? `1px solid ${T}` : '1px solid transparent',
+            borderRadius: 10, fontFamily: 'Inter,sans-serif', fontWeight: 600 }}>
+          🧪 Test GS099 3 Dec
+        </button>
       </div>
 
       <div style={{ padding: '12px 16px 28px' }}>
@@ -534,6 +542,11 @@ export default function AdminPage({ onBack, onThemeChange }) {
         {/* MODELS 26-11 A/B TEST TAB (one panel per model) */}
         {tab === 'm26' && M26_IDS.map(m => (
           <Lp2StatsPanel key={m} campaign={'m26-' + m} title={M26_MODELS[m].name + ' — 4 pages (2 Darija + 2 Fousha)'} link={'#' + m} base={'#m26/' + m + '/'} />
+        ))}
+
+        {/* GS099 3-DEC A/B TEST TAB (10 AR + 10 FR) */}
+        {tab === 'd03' && ['ar', 'fr'].map(l => (
+          <Lp2StatsPanel key={l} campaign={'d03-gs099-' + l} title={'GS099 3 Dec — 10 pages ' + (l === 'ar' ? 'Arabe (4 Darija + 6 Fousha)' : 'Français')} link={'#gs099-' + l} base={'#d03/' + l + '/'} />
         ))}
 
         {/* GS058 A/B TEST TAB (4 pages) */}
