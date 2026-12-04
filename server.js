@@ -593,6 +593,9 @@ app.post('/api/admin/wa-stats/reset', adminAuth, (req, res) => {
 // ── SERVE FRONTEND ────────────────────────────────────────────
 const distPath = path.join(__dirname, 'dist')
 if (fs.existsSync(distPath)) {
+  // speed: JS/CSS have a new name on every build → cache 1 year; landing images → cache 1 day
+  app.use('/assets', express.static(path.join(distPath, 'assets'), { maxAge: '1y', immutable: true }))
+  app.use('/products', express.static(path.join(distPath, 'products'), { maxAge: '1d' }))
   app.use(express.static(distPath, { etag: false, maxAge: 0 }))
   app.get('*', (req, res) => {
     res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate')

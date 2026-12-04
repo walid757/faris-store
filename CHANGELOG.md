@@ -33,3 +33,4 @@
 - 2026-11-29: Added GS376 A/B test — 3 pages (1 Darija + 2 Fousha) from Desktop "BOTTINE GS376\GS376 3 pages produit", one link #gs376 (rotates), page links #m29/gs376/<DA1|FU1|FU2>, color Noir, sizes 39-44, price 450 / 750, admin tab "🧪 Test GS376". New files only (LandingM29.jsx, m29dims.js); existing m26 models/prices untouched.
 - 2026-12-02: GS058 A/B test — 4 pages (P1-P4, Darija), one link #gs058, price 420 / 690, color Marron, admin tab "🧪 Test GS058".
 - 2026-12-03 — GS099 3-Dec A/B test: 10 AR pages (#gs099-ar) + 10 FR pages (#gs099-fr), LandingD03.jsx, price 429/690, images 1200px q85 (~1.3 MB per page), admin tab 'Test GS099 3 Dec'
+- 2026-12-04 — Speed: cache 1 year for /assets (hashed JS), 1 day for /products images; index.html preloads the first landing image (also for one-link rotators, same localStorage key, no double count). No image quality change.

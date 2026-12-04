@@ -29,6 +29,40 @@
         ttq.page();
       }(window, document, 'ttq');
     </script>
+    <!-- Speed: start loading the first landing image before the app JS (no quality change) -->
+    <script>
+      (function () {
+        try {
+          var h = location.hash.slice(1), a = h.split('/');
+          var pre = function (u) {
+            var l = document.createElement('link'); l.rel = 'preload'; l.as = 'image'; l.href = u;
+            l.setAttribute('fetchpriority', 'high'); document.head.appendChild(l);
+          };
+          // direct page links
+          if (a[0] === 'd03' && a[2]) return pre('/products/d03/gs099/' + a[1] + '/' + a[2].slice(0, 2) + '/1.jpg');
+          if ((a[0] === 'd01' || a[0] === 'm26' || a[0] === 'm29') && a[2]) return pre('/products/' + a[0] + '/' + a[1] + '/' + a[2] + '/1.jpg');
+          if (a[0] === 'gsm' && a[1]) return pre('/products/gs099/mix/' + a[1].slice(0, 3) + '/1.jpg');
+          if (a[0] === 'gs' && a[2]) return pre('/products/gs099/' + a[1] + '/' + a[2].slice(0, 2) + '/1.jpg');
+          // one-link campaigns: ask the server for the page now (same key as LpRotator2, so no double count)
+          var R = {
+            'gs099-ar': ['d03-gs099-ar', '/products/d03/gs099/ar/'], 'gs099-fr': ['d03-gs099-fr', '/products/d03/gs099/fr/'],
+            'gs058': ['d01-gs058', '/products/d01/gs058/'], 'gs376': ['m29-gs376', '/products/m29/gs376/'],
+            'gs099': ['gs099-mix', '/products/gs099/mix/'],
+            'gs-ar': ['gs099-ar', '/products/gs099/ar/'], 'gs-fr': ['gs099-fr', '/products/gs099/fr/']
+          };
+          ['gs101', 'gs102', 'gs103', 'gs104', 'gs105', 'gs106', 'gs107', 'gs0441'].forEach(function (m) { R[m] = ['m26-' + m, '/products/m26/' + m + '/'] });
+          var r = R[h]; if (!r) return;
+          var KEY = 'lp2_assigned_' + r[0], saved = null;
+          try { saved = localStorage.getItem(KEY) } catch (e) {}
+          if (saved) return pre(r[1] + saved + '/1.jpg');
+          fetch('/api/lp2/next?c=' + r[0]).then(function (x) { return x.json() }).then(function (d) {
+            if (!d || !d.lp) return;
+            try { if (!localStorage.getItem(KEY)) localStorage.setItem(KEY, d.lp) } catch (e) {}
+            pre(r[1] + d.lp + '/1.jpg');
+          }).catch(function () {});
+        } catch (e) {}
+      })();
+    </script>
     <script type="module" crossorigin src="/assets/index-DcRpVvjK.js"></script>
   </head>
   <body>
