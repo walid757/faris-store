@@ -590,6 +590,27 @@ app.post('/api/admin/wa-stats/reset', adminAuth, (req, res) => {
   res.json({ ok: true })
 })
 
+// ── LP2 ARRIVALS: counted by index.html as soon as the page arrives (before the app JS) ──
+// Compare with "visits" (counted only after the app JS loads) → shows how many leave while loading.
+// arrivedBase = visits already counted when arrival tracking started, so both numbers cover the same period.
+const lp2Visits = camp => Object.values(camp.pages || {}).reduce((s, p) => s + (p.visits || 0), 0)
+app.post('/api/lp2/arrive', (req, res) => {
+  const c = String(req.body?.c || '')
+  if (!LP2_CAMPAIGNS[c]) return res.status(400).json({ error: 'invalid' })
+  const data = lp2Read(); const camp = lp2Camp(data, c)
+  if (camp.arrived === undefined) { camp.arrived = 0; camp.arrivedBase = lp2Visits(camp); camp.arrivedSince = new Date().toISOString() }
+  camp.arrived++
+  writeJSON(LP2_FILE, data)
+  res.json({ ok: true })
+})
+app.get('/api/admin/lp2-arrive', adminAuth, (req, res) => {
+  const c = String(req.query.c || '')
+  if (!LP2_CAMPAIGNS[c]) return res.status(400).json({ error: 'invalid' })
+  const camp = lp2Camp(lp2Read(), c)
+  if (camp.arrived === undefined) return res.json({ arrived: 0, visits: 0, since: null })
+  res.json({ arrived: camp.arrived, visits: Math.max(0, lp2Visits(camp) - (camp.arrivedBase || 0)), since: camp.arrivedSince })
+})
+
 // ── SERVE FRONTEND ────────────────────────────────────────────
 const distPath = path.join(__dirname, 'dist')
 if (fs.existsSync(distPath)) {

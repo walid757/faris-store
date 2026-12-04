@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react'
+import Lp2ArriveCard from './Lp2ArriveCard.jsx'
 
 // ── A/B TEST RESULTS for a campaign (GS099 AR / FR) ───────────
 const AD = '#070c18'
@@ -112,6 +113,7 @@ export default function Lp2StatsPanel({ campaign, title, link, base }) {
 
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(150px,1fr))', gap: 8, marginBottom: 12 }}>
         <Card label="Visites totales" value={tot.v} />
+        <Lp2ArriveCard campaign={campaign} refresh={data} />
         <Card label="Commandes" value={tot.o} sub={pct(tot.o, tot.v).toFixed(2) + '% conversion · ' + tot.rev + ' MAD'} />
         <Card label="🏆 Meilleure conversion" value={best ? 'Page ' + best.id : '—'}
           sub={best ? best.cr.toFixed(2) + '% · ' + best.orders + ' cmd' : `min. ${MIN_VISITS} visites/page`} />
