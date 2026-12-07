@@ -37,3 +37,4 @@
 - 2026-12-04 — Admin A/B panels: new card '🚪 Partis pendant le chargement' (arrivals counted in index.html before app JS vs visits shown), endpoints /api/lp2/arrive + /api/admin/lp2-arrive, component Lp2ArriveCard.jsx.
 - 2026-12-07 — GS101 colors on the order form: أزرق / أسود / بني (Bleu / Noir / Marron), same link #gs101.
 - 2026-12-07 — Stéphano #test: active pages set to 01-10 (no price on images); 11-14 turned off (images show old price 330/590). Data change only, no code.
+- 2026-12-07 — Stéphano landing price now 350 (old 490) / 2 for 600 (old 980), save 100; server revenue/pairs lists accept 350/600.

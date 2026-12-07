@@ -10,8 +10,8 @@ import WaHelp from '../components/WaHelp.jsx'
 const P = PRODUCTS.find(p => p.slug === 'stephano') || PRODUCTS[0]
 
 const OFFERS = [
-  { qty: 1, prix: 420, old: 490, label: 'حذاء واحد' },
-  { qty: 2, prix: 670, old: 980, label: 'جوج أحذية', save: 'وفر 170 درهم' }
+  { qty: 1, prix: 350, old: 490, label: 'حذاء واحد' },
+  { qty: 2, prix: 600, old: 980, label: 'جوج أحذية', save: 'وفر 100 درهم' }
 ]
 
 // Casablanca: visitor types the city; if it's Casa we ask for the district
