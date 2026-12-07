@@ -36,3 +36,4 @@
 - 2026-12-04 — Speed: cache 1 year for /assets (hashed JS), 1 day for /products images; index.html preloads the first landing image (also for one-link rotators, same localStorage key, no double count). No image quality change.
 - 2026-12-04 — Admin A/B panels: new card '🚪 Partis pendant le chargement' (arrivals counted in index.html before app JS vs visits shown), endpoints /api/lp2/arrive + /api/admin/lp2-arrive, component Lp2ArriveCard.jsx.
 - 2026-12-07 — GS101 colors on the order form: أزرق / أسود / بني (Bleu / Noir / Marron), same link #gs101.
+- 2026-12-07 — Stéphano #test: active pages set to 01-10 (no price on images); 11-14 turned off (images show old price 330/590). Data change only, no code.
