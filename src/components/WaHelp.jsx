@@ -52,7 +52,12 @@ const CSS = `
   .wah-go { display:flex; align-items:center; justify-content:center; gap:9px; background:#25d366; color:#fff; text-decoration:none;
     padding:13px 16px; border-radius:12px; font-weight:800; font-size:15px; box-shadow:0 4px 16px rgba(37,211,102,.4); }
   .wah-num { margin-top:9px; font-size:12px; color:#888; direction:ltr; }
+  .wah-btn.wah-off { opacity:0; pointer-events:none; transform:translateY(20px); animation:none; transition:opacity .2s ease, transform .2s ease; }
 `
+
+// order-form containers of the landing pages: the floating button hides while one is on screen
+// (otherwise it covers the "Adresse" field on phones)
+const FORM_SEL = '.d01-form, .d03-form, .d08-form, .gs-form, .m26-form, .m29-form, .lp-form'
 
 const Icon = ({ size = 22 }) => (
   <svg viewBox="0 0 32 32" width={size} height={size} fill="white" aria-hidden="true">
@@ -103,6 +108,16 @@ export default function WaHelp({ lang = 'ar', product = 'Faris', page = 'home', 
 
   useEffect(() => { if (done) { clearTimeout(timer.current); setShow(false) } }, [done])
 
+  // hide the floating button while the order form is visible
+  const [formOn, setFormOn] = useState(false)
+  useEffect(() => {
+    const el = document.querySelector(FORM_SEL)
+    if (!el || !('IntersectionObserver' in window)) return
+    const io = new IntersectionObserver(([e]) => setFormOn(e.isIntersecting), { threshold: 0 })
+    io.observe(el)
+    return () => io.disconnect()
+  }, [page])
+
   const link = text => `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(text)}`
 
   return (
@@ -122,7 +137,7 @@ export default function WaHelp({ lang = 'ar', product = 'Faris', page = 'home', 
           <div className="wah-num">+212 710 827 264</div>
         </div>
       )}
-      <a className="wah-btn" href={link(T.msg(product))} target="_blank" rel="noopener noreferrer"
+      <a className={'wah-btn' + (formOn ? ' wah-off' : '')} aria-hidden={formOn} tabIndex={formOn ? -1 : undefined} href={link(T.msg(product))} target="_blank" rel="noopener noreferrer"
         onClick={() => track(page, 'button')} aria-label="WhatsApp">
         <span className="wah-ic"><Icon size={20} /></span>
         <span dir={T.dir}>

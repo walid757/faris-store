@@ -287,7 +287,7 @@ export default function LandingM29({ model, id }) {
                 </div>
               ) : (
                 <>
-                  <div className="m29-h">اطلب <span>{NAME}</span> دابا</div>
+                  <div className="m29-h">اطلب <span>الحذاء ديالك</span> دابا</div>
                   <div className="m29-sub">{T.sub}</div>
 
                   <div className="m29-offers">

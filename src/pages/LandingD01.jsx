@@ -287,7 +287,7 @@ export default function LandingD01({ model, id }) {
                 </div>
               ) : (
                 <>
-                  <div className="d01-h">اطلب <span>{NAME}</span> دابا</div>
+                  <div className="d01-h">اطلب <span>الحذاء ديالك</span> دابا</div>
                   <div className="d01-sub">{T.sub}</div>
 
                   <div className="d01-offers">
