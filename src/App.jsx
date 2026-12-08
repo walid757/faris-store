@@ -15,6 +15,7 @@ import LandingM26, { M26_MODELS, M26_PAGE_IDS, M26_CAMPAIGN } from './pages/Land
 import LandingM29, { M29_MODELS, M29_PAGE_IDS, M29_CAMPAIGN } from './pages/LandingM29.jsx'
 import LandingD01, { D01_MODELS, D01_PAGE_IDS, D01_CAMPAIGN } from './pages/LandingD01.jsx'
 import LandingD03, { D03_LANGS, D03_PAGE_IDS, D03_CAMPAIGN } from './pages/LandingD03.jsx'
+import LandingD08, { D08_LANGS, D08_PAGE_IDS, D08_CAMPAIGN } from './pages/LandingD08.jsx'
 
 // ── SIMPLE ROUTER ─────────────────────────────────────────────
 const getPage = () => {
@@ -35,6 +36,8 @@ const getPage = () => {
   if (hash.startsWith('#d01/'))    return 'd01'
   if (Object.prototype.hasOwnProperty.call(D03_LANGS, hash.slice(1))) return 'd03rot'
   if (hash.startsWith('#d03/'))    return 'd03'
+  if (Object.prototype.hasOwnProperty.call(D08_LANGS, hash.slice(1))) return 'd08rot'
+  if (hash.startsWith('#d08/'))    return 'd08'
   return 'home'
 }
 
@@ -132,6 +135,16 @@ export default function App() {
   if (page === 'd03') {
     const [, dl, did] = window.location.hash.split('/')
     return <LandingD03 key={dl + did} lang={dl} id={(did || '').slice(0, 2)} />
+  }
+
+  if (page === 'd08rot') {
+    const dl = D08_LANGS[window.location.hash.slice(1)]
+    return <LpRotator2 key={'d08' + dl} campaign={D08_CAMPAIGN(dl)} base={'#d08/' + dl + '/'} ids={D08_PAGE_IDS[dl]} />
+  }
+
+  if (page === 'd08') {
+    const [, dl, did] = window.location.hash.split('/')
+    return <LandingD08 key={dl + did} lang={dl} id={(did || '').slice(0, 2)} />
   }
 
   if (page === 'gs') {

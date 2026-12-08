@@ -416,6 +416,9 @@ const LP2_CAMPAIGNS = {
 ;['ar', 'fr'].forEach(l => {
   LP2_CAMPAIGNS['d03-gs099-' + l] = ['01', '02', '03', '04', '05', '06', '07', '08', '09', '10']
 })
+// GS059 set of 8 Dec: 4 Arabic pages 01-04 (#gs059-ar) + 4 French pages 05-08 (#gs059-fr), price 350 / 600
+LP2_CAMPAIGNS['d08-gs059-ar'] = ['01', '02', '03', '04']
+LP2_CAMPAIGNS['d08-gs059-fr'] = ['05', '06', '07', '08']
 if (!fs.existsSync(LP2_FILE)) writeJSON(LP2_FILE, { campaigns: {} })
 const lp2Read = () => readJSON(LP2_FILE, { campaigns: {} })
 const lp2Camp = (data, c) => {
@@ -434,7 +437,7 @@ app.post('/api/lp2/event', (req, res) => {
   if (type === 'order') {
     p.orders++
     p.pairs   += Number(qty) === 2 ? 2 : 1
-    p.revenue += [429, 690, 449, 730, 619, 990, 420, 670, 450, 750].includes(Number(prix)) ? Number(prix) : 0
+    p.revenue += [429, 690, 449, 730, 619, 990, 420, 670, 450, 750, 350, 600].includes(Number(prix)) ? Number(prix) : 0
     const t = Number(ms)
     if (t > 0 && t < 7 * 24 * 3600 * 1000) p.times.push(Math.round(t))
     if (ref) (p.refs = p.refs || []).push(String(ref).slice(0, 20))
@@ -557,7 +560,7 @@ app.post('/api/admin/orders/remove', adminAuth, (req, res) => {
         if (!(p.refs || []).includes(o.ref)) return
         p.refs    = p.refs.filter(r => r !== o.ref)
         p.orders  = Math.max(0, (p.orders || 0) - 1)
-        p.pairs   = Math.max(0, (p.pairs || 0) - ([690, 730, 990, 670, 750].includes(Number(o.prix)) ? 2 : 1))
+        p.pairs   = Math.max(0, (p.pairs || 0) - ([690, 730, 990, 670, 750, 600].includes(Number(o.prix)) ? 2 : 1))
         p.revenue = Math.max(0, (p.revenue || 0) - (Number(o.prix) || 0))
       })
     })
