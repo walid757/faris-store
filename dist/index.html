@@ -44,6 +44,9 @@
           if ((a[0] === 'd01' || a[0] === 'm26' || a[0] === 'm29') && a[2]) return pre('/products/' + a[0] + '/' + a[1] + '/' + a[2] + '/1.jpg');
           if (a[0] === 'gsm' && a[1]) return pre('/products/gs099/mix/' + a[1].slice(0, 3) + '/1.jpg');
           if (a[0] === 'gs' && a[2]) return pre('/products/gs099/' + a[1] + '/' + a[2].slice(0, 2) + '/1.jpg');
+          var G16 = { 'stephano-16dec': 'stephano', 'gs099-16dec': 'gs099', 'gs081-16dec': 'gs081' };
+          if (G16[h]) return pre('/products/g16/' + G16[h] + '/1.webp');
+          if (a[0] === 'g16' && a[1]) return pre('/products/g16/' + a[1] + '/1.webp');
           // one-link campaigns: ask the server for the page now (same key as LpRotator2, so no double count)
           var R = {
             'gs099-ar': ['d03-gs099-ar', '/products/d03/gs099/ar/'], 'gs099-fr': ['d03-gs099-fr', '/products/d03/gs099/fr/'],
@@ -80,6 +83,8 @@
           else if ((a[0] === 'd01' || a[0] === 'm26' || a[0] === 'm29') && a[2]) c = a[0] + '-' + a[1];
           else if (a[0] === 'gsm' && a[1]) c = 'gs099-mix';
           else if (a[0] === 'gs' && a[2]) c = 'gs099-' + a[1];
+          else if (/^(stephano|gs099|gs081)-16dec$/.test(h)) c = 'g16-' + h.replace('-16dec', '');
+          else if (a[0] === 'g16' && a[1]) c = 'g16-' + a[1];
           if (!c) return;
           var K = 'lp2_arr_' + c;
           try { if (sessionStorage.getItem(K)) return; sessionStorage.setItem(K, '1') } catch (e) {}
@@ -89,7 +94,7 @@
         } catch (e) {}
       })();
     </script>
-    <script type="module" crossorigin src="/assets/index-DBm7tH4c.js"></script>
+    <script type="module" crossorigin src="/assets/index-Coz-8bHO.js"></script>
   </head>
   <body>
     <div id="root"></div>

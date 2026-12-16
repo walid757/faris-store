@@ -419,6 +419,7 @@ const LP2_CAMPAIGNS = {
 // GS059 set of 8 Dec: 4 Arabic pages 01-04 (#gs059-ar) + 4 French pages 05-08 (#gs059-fr), price 350 / 600
 LP2_CAMPAIGNS['d08-gs059-ar'] = ['01', '02', '03', '04']
 LP2_CAMPAIGNS['d08-gs059-fr'] = ['05', '06', '07', '08']
+;['stephano', 'gs099', 'gs081'].forEach(p => { LP2_CAMPAIGNS['g16-' + p] = ['01'] })
 if (!fs.existsSync(LP2_FILE)) writeJSON(LP2_FILE, { campaigns: {} })
 const lp2Read = () => readJSON(LP2_FILE, { campaigns: {} })
 const lp2Camp = (data, c) => {

@@ -262,6 +262,14 @@ export default function AdminPage({ onBack, onThemeChange }) {
             borderRadius: 10, fontFamily: 'Inter,sans-serif', fontWeight: 600 }}>
           🧪 Test GS059 8 Dec
         </button>
+        <button onClick={() => setTab('g16')}
+          style={{ padding: '8px 14px', fontSize: 12, cursor: 'pointer',
+            background: tab === 'g16' ? `linear-gradient(135deg,${T},#0d3d4a)` : 'transparent',
+            color: tab === 'g16' ? 'white' : '#475569',
+            border: tab === 'g16' ? `1px solid ${T}` : '1px solid transparent',
+            borderRadius: 10, fontFamily: 'Inter,sans-serif', fontWeight: 600 }}>
+          🎞️ Pages GIF 16 Dec
+        </button>
       </div>
 
       <div style={{ padding: '12px 16px 28px' }}>
@@ -555,6 +563,11 @@ export default function AdminPage({ onBack, onThemeChange }) {
         {/* GS059 8-DEC A/B TEST TAB (4 AR + 4 FR) */}
         {tab === 'd08' && ['ar', 'fr'].map(l => (
           <Lp2StatsPanel key={l} campaign={'d08-gs059-' + l} title={'GS059 8 Dec — 4 pages ' + (l === 'ar' ? 'Arabe (1 Darija + 3 Fousha)' : 'Français')} link={'#gs059-' + l} base={'#d08/' + l + '/'} />
+        ))}
+
+        {/* ANIMATED (WebP) PAGES 16 DEC — one page per shoe */}
+        {tab === 'g16' && ['stephano', 'gs099', 'gs081'].map(p => (
+          <Lp2StatsPanel key={p} campaign={'g16-' + p} title={(p === 'stephano' ? 'Stéphano' : p.toUpperCase()) + ' — page GIF 16 Dec'} link={'#' + p + '-16dec'} base={'#g16/' + p + '/'} />
         ))}
 
         {/* GS099 3-DEC A/B TEST TAB (10 AR + 10 FR) */}
