@@ -188,14 +188,17 @@ export default function LandingG16({ prod }) {
   const [musicOn, setMusicOn] = useState(false)
   const musicChosen = useRef(false)
 
+  // any of these can unlock sound (mouse click on PC, tap on phone); keep trying until one works
+  const MUSIC_EVENTS = ['pointerdown', 'pointerup', 'mousedown', 'click', 'touchstart', 'touchend', 'keydown']
   // background music (Stéphano video sound): browsers block sound until the first tap, so start it then
   useEffect(() => {
     const a = audioRef.current
     if (!a) return
     a.volume = 0.6
-    const start = e => { if (e && e.target && e.target.closest && e.target.closest('.g16-music')) return; if (musicChosen.current) return off(); a.play().then(() => setMusicOn(true)).catch(() => {}); off() }
-    const off = () => ['pointerup', 'touchend', 'keydown'].forEach(e => window.removeEventListener(e, start, true))
-    a.play().then(() => setMusicOn(true)).catch(() => ['pointerup', 'touchend', 'keydown'].forEach(e => window.addEventListener(e, start, true)))
+    const start = e => { if (e && e.target && e.target.closest && e.target.closest('.g16-music')) return; if (musicChosen.current) return off(); if (!a.paused) return off(); a.play().then(() => { setMusicOn(true); off() }).catch(() => {}) }
+    const off = () => MUSIC_EVENTS.forEach(e => window.removeEventListener(e, start, true))
+    MUSIC_EVENTS.forEach(e => window.addEventListener(e, start, true))
+    a.play().then(() => { setMusicOn(true); off() }).catch(() => {})
     const onVis = () => { if (document.visibilityState === 'hidden') a.pause() }
     document.addEventListener('visibilitychange', onVis)
     return () => { off(); a.pause(); document.removeEventListener('visibilitychange', onVis) }

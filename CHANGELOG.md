@@ -42,3 +42,4 @@
 - 2026-12-08 — Landing pages: floating WhatsApp button hides while the order form is on screen (was covering 'Adresse' on phones); form title no longer shows the model code (اطلب الحذاء ديالك دابا / Commandez votre paire maintenant) on D01/D03/D08/GS099/M26/M29. Order 'produit' and pixels still use the code.
 - 2026-12-16 — Added animated WebP landing pages (LandingG16.jsx): #stephano-16dec (350/600), #gs099-16dec and #gs081-16dec (429/690), campaigns g16-*, admin tab 'Pages GIF 16 Dec'.
 - 2026-12-16 — Stéphano + GS099 GIF pages: background music (sound of Stéphano Fès video) starts on first tap, 🔊 toggle; GS099 part 4 replaced (brown studio shot instead of big walking shoe).
+- 2026-12-16 — GIF pages music: starts on any click/tap (mouse click on PC too), keeps retrying until sound is allowed.
