@@ -268,7 +268,7 @@ export default function AdminPage({ onBack, onThemeChange }) {
             color: tab === 'g16' ? 'white' : '#475569',
             border: tab === 'g16' ? `1px solid ${T}` : '1px solid transparent',
             borderRadius: 10, fontFamily: 'Inter,sans-serif', fontWeight: 600 }}>
-          🎞️ Pages GIF 16 Dec
+          🎞️ Pages GIF 16-17 Dec
         </button>
       </div>
 
@@ -567,7 +567,7 @@ export default function AdminPage({ onBack, onThemeChange }) {
 
         {/* ANIMATED (WebP) PAGES 16 DEC — one page per shoe */}
         {tab === 'g16' && ['stephano', 'gs099', 'gs081'].map(p => (
-          <Lp2StatsPanel key={p} campaign={'g16-' + p} title={(p === 'stephano' ? 'Stéphano' : p.toUpperCase()) + ' — page GIF 16 Dec'} link={'#' + p + '-16dec'} base={'#g16/' + p + '/'} />
+          <Lp2StatsPanel key={p} campaign={'g16-' + p} title={(p === 'stephano' ? 'Stéphano' : p.toUpperCase()) + ' — A/B: 01 GIF 16 Dec · 02 nouvel angle 17 Dec'} link={'#' + p + '-ab'} base={'#g16/' + p + '/'} />
         ))}
 
         {/* GS099 3-DEC A/B TEST TAB (10 AR + 10 FR) */}

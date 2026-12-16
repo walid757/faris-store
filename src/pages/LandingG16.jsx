@@ -9,26 +9,32 @@ import WaHelp from '../components/WaHelp.jsx'
 
 export const G16_LINKS = { 'stephano-16dec': 'stephano', 'gs099-16dec': 'gs099', 'gs081-16dec': 'gs081' }
 export const G16_CAMPAIGN = p => 'g16-' + p
-export const G16_PAGE_IDS = ['01']
+export const G16_PAGE_IDS = ['01', '02']
+// 17 Dec: page 02 = new angle (Stéphano inside leather · GS081 stitching · GS099 light sole), A/B with page 01
+export const G16_AB = { 'stephano-ab': 'stephano', 'gs099-ab': 'gs099', 'gs081-ab': 'gs081' }
+export const G16_LINKS17 = { 'stephano-17dec': 'stephano', 'gs099-17dec': 'gs099', 'gs081-17dec': 'gs081' }
 
 const G16_PRODS = {
   stephano: {
     NAME: 'Stéphano', music: '/products/g16/music.mp3', save: 'وفر 100 درهم',
     COLORS: [['Noir', 'أسود'], ['Marron', 'بني'], ['Gris', 'رمادي']],
     OFFERS: [{ qty: 1, prix: 350 }, { qty: 2, prix: 600 }],
-    dims: [[540, 994], [540, 654], [540, 834], [540, 749], [540, 934], [540, 934]]
+    dims: [[540, 994], [540, 654], [540, 834], [540, 749], [540, 934], [540, 934]],
+    dims2: [[540, 654], [540, 834], [540, 894], [540, 869], [540, 894]]
   },
   gs099: {
     NAME: 'GS099', music: '/products/g16/music.mp3', save: 'وفر 168 درهم',
     COLORS: [['Noir', 'أسود'], ['Marron', 'بني']],
     OFFERS: [{ qty: 1, prix: 429 }, { qty: 2, prix: 690 }],
-    dims: [[540, 894], [540, 854], [540, 910], [540, 910], [540, 894]]
+    dims: [[540, 894], [540, 854], [540, 910], [540, 910], [540, 894]],
+    dims2: [[540, 934], [540, 849], [540, 934], [540, 809], [540, 894]]
   },
   gs081: {
     NAME: 'GS081', save: 'وفر 168 درهم',
     COLORS: [['Marron', 'بني']],
     OFFERS: [{ qty: 1, prix: 429 }, { qty: 2, prix: 690 }],
-    dims: [[540, 764], [540, 774], [540, 655], [540, 770], [540, 794]]
+    dims: [[540, 764], [540, 774], [540, 655], [540, 770], [540, 794]],
+    dims2: [[540, 764], [540, 655], [540, 764], [540, 655], [540, 764]]
   }
 }
 const SIZES  = [39, 40, 41, 42, 43, 44]
@@ -160,7 +166,7 @@ const CSS = `
   @media (prefers-reduced-motion: reduce) { .g16-ticker .g16-track, .g16-cta { animation:none; } }
 `
 
-export default function LandingG16({ prod }) {
+export default function LandingG16({ prod, id }) {
   const PR     = G16_PRODS[prod] || G16_PRODS.stephano
   const P_ID   = G16_PRODS[prod] ? prod : 'stephano'
   const { NAME, OFFERS } = PR
@@ -168,11 +174,11 @@ export default function LandingG16({ prod }) {
   const T      = { ...TXT[L], save: PR.save }
   const COLS   = PR.COLORS
   const c      = G16_CAMPAIGN(P_ID)
-  const lp     = G16_PAGE_IDS[0]
-  const imgs   = PR.dims
+  const lp     = id === '02' ? '02' : G16_PAGE_IDS[0]
+  const imgs   = lp === '02' ? PR.dims2 : PR.dims
   const key    = c + '_' + lp
-  const imgBase = `/products/g16/${P_ID}/`
-  const pxName  = `${NAME} GIF 16DEC`
+  const imgBase = `/products/g16/${P_ID}/` + (lp === '02' ? 'p2/' : '')
+  const pxName  = `${NAME} GIF ${lp === '02' ? '17DEC' : '16DEC'}`
 
   const [offer,    setOffer]    = useState(0)
   const [pairs,    setPairs]    = useState([{ couleur: COLS[0][0], taille: '' }, { couleur: COLS[0][0], taille: '' }])
