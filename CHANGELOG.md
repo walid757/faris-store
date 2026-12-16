@@ -41,3 +41,4 @@
 - 2026-12-08 — GS059 8-Dec A/B test: 4 AR pages (#gs059-ar, 01-04) + 4 FR pages (#gs059-fr, 05-08), LandingD08.jsx + d08dims.js, price 350/600, colors Noir/Marron (أسود/بني), images 1200px q85, admin tab 'Test GS059 8 Dec'; lp2 revenue/pairs lists accept 350/600.
 - 2026-12-08 — Landing pages: floating WhatsApp button hides while the order form is on screen (was covering 'Adresse' on phones); form title no longer shows the model code (اطلب الحذاء ديالك دابا / Commandez votre paire maintenant) on D01/D03/D08/GS099/M26/M29. Order 'produit' and pixels still use the code.
 - 2026-12-16 — Added animated WebP landing pages (LandingG16.jsx): #stephano-16dec (350/600), #gs099-16dec and #gs081-16dec (429/690), campaigns g16-*, admin tab 'Pages GIF 16 Dec'.
+- 2026-12-16 — Stéphano + GS099 GIF pages: background music (sound of Stéphano Fès video) starts on first tap, 🔊 toggle; GS099 part 4 replaced (brown studio shot instead of big walking shoe).

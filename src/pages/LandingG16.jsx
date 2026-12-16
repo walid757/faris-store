@@ -13,13 +13,13 @@ export const G16_PAGE_IDS = ['01']
 
 const G16_PRODS = {
   stephano: {
-    NAME: 'Stéphano', save: 'وفر 100 درهم',
+    NAME: 'Stéphano', music: '/products/g16/music.mp3', save: 'وفر 100 درهم',
     COLORS: [['Noir', 'أسود'], ['Marron', 'بني'], ['Gris', 'رمادي']],
     OFFERS: [{ qty: 1, prix: 350 }, { qty: 2, prix: 600 }],
     dims: [[540, 994], [540, 654], [540, 834], [540, 749], [540, 934], [540, 934]]
   },
   gs099: {
-    NAME: 'GS099', save: 'وفر 168 درهم',
+    NAME: 'GS099', music: '/products/g16/music.mp3', save: 'وفر 168 درهم',
     COLORS: [['Noir', 'أسود'], ['Marron', 'بني']],
     OFFERS: [{ qty: 1, prix: 429 }, { qty: 2, prix: 690 }],
     dims: [[540, 894], [540, 854], [540, 910], [540, 910], [540, 894]]
@@ -154,6 +154,9 @@ const CSS = `
     animation:g16Tick 16s linear infinite; }
   .g16-ticker .g16-track span { display:inline-flex; align-items:center; gap:6px; }
   @keyframes g16Tick { from { transform:translateX(0) } to { transform:translateX(50%) } }
+  .g16-music { position:fixed; top:52px; left:12px; z-index:70; border:1px solid ${GOLD}; border-radius:22px;
+    background:rgba(0,0,0,.72); color:#f3ece4; font-family:'Tajawal',sans-serif; font-size:13px; font-weight:800;
+    padding:7px 12px; cursor:pointer; backdrop-filter:blur(4px); }
   @media (prefers-reduced-motion: reduce) { .g16-ticker .g16-track, .g16-cta { animation:none; } }
 `
 
@@ -181,6 +184,30 @@ export default function LandingG16({ prod }) {
   const [success,  setSuccess]  = useState(null)
   const [showSticky, setShowSticky] = useState(true)
   const formRef = useRef(null)
+  const audioRef = useRef(null)
+  const [musicOn, setMusicOn] = useState(false)
+  const musicChosen = useRef(false)
+
+  // background music (Stéphano video sound): browsers block sound until the first tap, so start it then
+  useEffect(() => {
+    const a = audioRef.current
+    if (!a) return
+    a.volume = 0.6
+    const start = e => { if (e && e.target && e.target.closest && e.target.closest('.g16-music')) return; if (musicChosen.current) return off(); a.play().then(() => setMusicOn(true)).catch(() => {}); off() }
+    const off = () => ['pointerup', 'touchend', 'keydown'].forEach(e => window.removeEventListener(e, start, true))
+    a.play().then(() => setMusicOn(true)).catch(() => ['pointerup', 'touchend', 'keydown'].forEach(e => window.addEventListener(e, start, true)))
+    const onVis = () => { if (document.visibilityState === 'hidden') a.pause() }
+    document.addEventListener('visibilitychange', onVis)
+    return () => { off(); a.pause(); document.removeEventListener('visibilitychange', onVis) }
+  }, [key])
+  const toggleMusic = e => {
+    e.stopPropagation()
+    musicChosen.current = true
+    const a = audioRef.current
+    if (!a) return
+    if (a.paused) a.play().then(() => setMusicOn(true)).catch(() => {})
+    else { a.pause(); setMusicOn(false) }
+  }
   const t0 = useRef(Date.now())
 
   // visit (once per session per page) + landing time
@@ -399,6 +426,8 @@ export default function LandingG16({ prod }) {
           <div className="g16-sticky"><button onClick={goForm}>{T.sticky(o.prix)}</button></div>
         )}
       </div>
+      {PR.music && <audio ref={audioRef} src={PR.music} loop preload="auto" />}
+      {PR.music && <button className="g16-music" onClick={toggleMusic}>{musicOn ? '🔊' : '🔇 شغّل الصوت'}</button>}
       <WaHelp lang={L} product={NAME} page={c + '/' + lp} done={!!success} />
     </>
   )
