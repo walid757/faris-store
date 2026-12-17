@@ -20,6 +20,7 @@ const T = {
   sub1: '1 botella 1L + 2 vasos', sub2: '2 botellas + 4 vasos',
   title: <>Pide tu <span>pack de cobre</span> ahora</>,
   sub: 'Pago contra reembolso · Envío gratis a toda España',
+  delivery: '📦 Entrega en unos 10 días después del pedido',
   nom: 'Nombre y apellidos', tel: 'Teléfono (ej. 612 345 678)', ville: 'Ciudad', cp: 'Código postal', adresse: 'Dirección (calle, número, piso)',
   cta: p => `Pedir ahora — ${p} €`, sticky: p => `Pedir ahora — ${p} €`,
   trust: ['🚚', 'Envío gratis', '💶', 'Pago al recibir', '📦', 'Abre y comprueba'],
@@ -27,8 +28,8 @@ const T = {
   eVille: 'Escribe tu ciudad', eCp: 'Código postal de 5 cifras', eAdresse: 'Escribe tu dirección',
   eGen: 'Ha ocurrido un error, inténtalo de nuevo',
   okTitle: <>¡Gracias! <span>Pedido recibido</span></>,
-  okSub: 'Te llamaremos muy pronto para confirmar tu pedido', okRef: 'N.º de pedido:',
-  ticker: ['🚚 Envío gratis', '💶 Pago contra reembolso', '📦 Abre el paquete antes de pagar', '✋ Hecho a mano en Marruecos']
+  okSub: 'Te llamaremos muy pronto para confirmar tu pedido. Recibirás tu pack en unos 10 días.', okRef: 'N.º de pedido:',
+  ticker: ['📦 Entrega en unos 10 días', '🚚 Envío gratis', '💶 Pago contra reembolso', '📦 Abre el paquete antes de pagar', '✋ Hecho a mano en Marruecos']
 }
 
 // Spanish phone → "+34XXXXXXXXX" (9 digits starting 6, 7, 8 or 9)
@@ -60,6 +61,8 @@ const CSS = `
   .dt-h { text-align:center; font-size:22px; font-weight:700; margin:0 0 4px; }
   .dt-h span { color:${GOLD}; }
   .dt-sub { text-align:center; font-size:13px; color:#a8998a; margin-bottom:16px; }
+  .dt-deliv { text-align:center; font-size:13.5px; font-weight:700; color:#1a120a; background:#f3d9b8;
+    border-radius:10px; padding:8px 10px; margin:-6px 0 16px; }
   .dt-offers { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:8px; }
   .dt-offer { position:relative; border:1.5px solid ${LINE}; border-radius:14px; padding:12px 8px;
     text-align:center; cursor:pointer; background:#000; color:#f3ece4; font-family:inherit; }
@@ -238,6 +241,7 @@ export default function LandingDarTaje() {
                 <>
                   <div className="dt-h">{T.title}</div>
                   <div className="dt-sub">{T.sub}</div>
+                  <div className="dt-deliv">{T.delivery}</div>
                   <div className="dt-offers">
                     {OFFERS.map((of, i) => (
                       <button key={i} className={'dt-offer' + (offer === i ? ' on' : '')} onClick={() => setOffer(i)}>
