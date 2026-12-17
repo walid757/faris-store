@@ -44,3 +44,4 @@
 - 2026-12-16 — Stéphano + GS099 GIF pages: background music (sound of Stéphano Fès video) starts on first tap, 🔊 toggle; GS099 part 4 replaced (brown studio shot instead of big walking shoe).
 - 2026-12-16 — GIF pages music: starts on any click/tap (mouse click on PC too), keeps retrying until sound is allowed.
 - 2026-12-17 — New angle page 02 per shoe (Desktop 'Pages GIF 17 dec - 3 zawaya'): A/B links #stephano-ab #gs099-ab #gs081-ab (page 01 GIF 16 Dec vs 02 new angle), direct #<shoe>-17dec.
+- 2026-12-17 — Dar Taje Spain landing page (#dar-taje, LandingDarTaje.jsx): Spanish copper pack 139 € / 2 for 229 €, Spanish phone + postal code, new endpoint /api/orders-es, campaign dt-es, admin tab 🇪🇸 Dar Taje.

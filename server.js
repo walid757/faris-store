@@ -204,6 +204,48 @@ app.post('/api/orders', orderLimiter, (req, res) => {
   })
 })
 
+// ── CREATE ORDER — DAR TAJE SPAIN (Spanish phone + postal code, price in EUR) ──
+// Same order list / sheet as /api/orders; prix stored in MAD (1500 / 2500) so admin revenue stays in DH.
+app.post('/api/orders-es', orderLimiter, (req, res) => {
+  const clientIP = getClientIP(req)
+  if (readJSON(FILES.blocked, []).find(b => b.ip === clientIP)) return res.status(403).json({ error: 'Acceso denegado', blocked: true })
+  const { nom, tel, adresse, ville, cp, qty } = req.body || {}
+  const t = String(tel || '').replace(/[^\d]/g, '').replace(/^0034/, '').replace(/^34(?=\d{9}$)/, '')
+  if (!nom?.trim())                 return res.status(400).json({ field: 'nom', error: 'Nombre requerido' })
+  if (!/^[6789]\d{8}$/.test(t))     return res.status(400).json({ field: 'tel', error: 'Teléfono no válido (9 cifras)' })
+  if (!ville?.trim())               return res.status(400).json({ field: 'ville', error: 'Ciudad requerida' })
+  if (!/^\d{5}$/.test(String(cp || '').trim())) return res.status(400).json({ field: 'cp', error: 'Código postal no válido' })
+  if (!adresse?.trim())             return res.status(400).json({ field: 'adresse', error: 'Dirección requerida' })
+  const two = Number(qty) === 2
+  const order = {
+    id:       Date.now(),
+    ref:      'DTJ-' + Date.now().toString().slice(-6),
+    nom:      nom.trim(),
+    tel:      '+34' + t,
+    adresse:  adresse.trim() + ' · CP ' + String(cp).trim(),
+    ville:    ville.trim() + ' (España)',
+    produit:  two ? 'Dar Taje Pack Cobre x2 (229 €)' : 'Dar Taje Pack Cobre x1 (139 €)',
+    couleur:  '',
+    taille:   '',
+    prix:     two ? 2500 : 1500,
+    langue:   'es',
+    status:   'Nouveau',
+    ip:       clientIP,
+    attempts: 1,
+    time:     new Date().toISOString(),
+    timeStr:  new Date().toLocaleString('fr-MA', { timeZone: 'Africa/Casablanca' })
+  }
+  const orders = readJSON(FILES.orders, [])
+  orders.unshift(order)
+  writeJSON(FILES.orders, orders)
+  const stats = readJSON(FILES.stats, { visits: 0, orders: 0 })
+  stats.orders++
+  writeJSON(FILES.stats, stats)
+  appendToSheet(order)
+  console.log(`[ORDER-ES] ${order.ref}`)
+  res.json({ success: true, ref: order.ref, message: 'Pedido confirmado' })
+})
+
 // ── ADMIN AUTH ────────────────────────────────────────────────
 app.post('/api/admin/auth', (req, res) => {
   const { password } = req.body
@@ -422,6 +464,8 @@ LP2_CAMPAIGNS['d08-gs059-fr'] = ['05', '06', '07', '08']
 ;['stephano', 'gs099', 'gs081'].forEach(p => { LP2_CAMPAIGNS['g16-' + p] = ['01'] })
 // 17 Dec: new angle page 02 per shoe, A/B with page 01 (links #stephano-ab · #gs099-ab · #gs081-ab)
 ;['stephano', 'gs099', 'gs081'].forEach(p => { LP2_CAMPAIGNS['g16-' + p] = ['01', '02'] })
+// Dar Taje Spain (copper pack, #dar-taje): 1 page, orders via /api/orders-es (prix in DH 1500 / 2500)
+LP2_CAMPAIGNS['dt-es'] = ['01']
 if (!fs.existsSync(LP2_FILE)) writeJSON(LP2_FILE, { campaigns: {} })
 const lp2Read = () => readJSON(LP2_FILE, { campaigns: {} })
 const lp2Camp = (data, c) => {
@@ -440,7 +484,7 @@ app.post('/api/lp2/event', (req, res) => {
   if (type === 'order') {
     p.orders++
     p.pairs   += Number(qty) === 2 ? 2 : 1
-    p.revenue += [429, 690, 449, 730, 619, 990, 420, 670, 450, 750, 350, 600].includes(Number(prix)) ? Number(prix) : 0
+    p.revenue += [429, 690, 449, 730, 619, 990, 420, 670, 450, 750, 350, 600, 1500, 2500].includes(Number(prix)) ? Number(prix) : 0
     const t = Number(ms)
     if (t > 0 && t < 7 * 24 * 3600 * 1000) p.times.push(Math.round(t))
     if (ref) (p.refs = p.refs || []).push(String(ref).slice(0, 20))
@@ -563,7 +607,7 @@ app.post('/api/admin/orders/remove', adminAuth, (req, res) => {
         if (!(p.refs || []).includes(o.ref)) return
         p.refs    = p.refs.filter(r => r !== o.ref)
         p.orders  = Math.max(0, (p.orders || 0) - 1)
-        p.pairs   = Math.max(0, (p.pairs || 0) - ([690, 730, 990, 670, 750, 600].includes(Number(o.prix)) ? 2 : 1))
+        p.pairs   = Math.max(0, (p.pairs || 0) - ([690, 730, 990, 670, 750, 600, 2500].includes(Number(o.prix)) ? 2 : 1))
         p.revenue = Math.max(0, (p.revenue || 0) - (Number(o.prix) || 0))
       })
     })

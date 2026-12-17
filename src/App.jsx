@@ -16,6 +16,7 @@ import LandingM29, { M29_MODELS, M29_PAGE_IDS, M29_CAMPAIGN } from './pages/Land
 import LandingD01, { D01_MODELS, D01_PAGE_IDS, D01_CAMPAIGN } from './pages/LandingD01.jsx'
 import LandingD03, { D03_LANGS, D03_PAGE_IDS, D03_CAMPAIGN } from './pages/LandingD03.jsx'
 import LandingD08, { D08_LANGS, D08_PAGE_IDS, D08_CAMPAIGN } from './pages/LandingD08.jsx'
+import LandingDarTaje from './pages/LandingDarTaje.jsx'
 import LandingG16, { G16_LINKS, G16_AB, G16_LINKS17, G16_PAGE_IDS, G16_CAMPAIGN } from './pages/LandingG16.jsx'
 
 // ── SIMPLE ROUTER ─────────────────────────────────────────────
@@ -42,6 +43,7 @@ const getPage = () => {
   if (Object.prototype.hasOwnProperty.call(G16_LINKS, hash.slice(1))) return 'g16'
   if (hash.startsWith('#g16/'))    return 'g16p'
   if (Object.prototype.hasOwnProperty.call(G16_AB, hash.slice(1))) return 'g16ab'
+  if (hash === '#dar-taje' || hash.startsWith('#dar-taje#')) return 'dartaje'
   if (Object.prototype.hasOwnProperty.call(G16_LINKS17, hash.slice(1))) return 'g16d17'
   return 'home'
 }
@@ -161,6 +163,8 @@ export default function App() {
     const [, gp, gid] = window.location.hash.split('/')
     return <LandingG16 key={gp + gid} prod={gp} id={(gid || '').slice(0, 2)} />
   }
+
+  if (page === 'dartaje') return <LandingDarTaje />
 
   if (page === 'g16ab') {
     const gp = G16_AB[window.location.hash.slice(1)]

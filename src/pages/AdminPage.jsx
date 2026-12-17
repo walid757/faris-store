@@ -270,6 +270,14 @@ export default function AdminPage({ onBack, onThemeChange }) {
             borderRadius: 10, fontFamily: 'Inter,sans-serif', fontWeight: 600 }}>
           🎞️ Pages GIF 16-17 Dec
         </button>
+        <button onClick={() => setTab('dt')}
+          style={{ padding: '8px 14px', fontSize: 12, cursor: 'pointer',
+            background: tab === 'dt' ? `linear-gradient(135deg,${T},#0d3d4a)` : 'transparent',
+            color: tab === 'dt' ? 'white' : '#475569',
+            border: tab === 'dt' ? `1px solid ${T}` : '1px solid transparent',
+            borderRadius: 10, fontFamily: 'Inter,sans-serif', fontWeight: 600 }}>
+          🇪🇸 Dar Taje
+        </button>
       </div>
 
       <div style={{ padding: '12px 16px 28px' }}>
@@ -564,6 +572,9 @@ export default function AdminPage({ onBack, onThemeChange }) {
         {tab === 'd08' && ['ar', 'fr'].map(l => (
           <Lp2StatsPanel key={l} campaign={'d08-gs059-' + l} title={'GS059 8 Dec — 4 pages ' + (l === 'ar' ? 'Arabe (1 Darija + 3 Fousha)' : 'Français')} link={'#gs059-' + l} base={'#d08/' + l + '/'} />
         ))}
+
+        {/* DAR TAJE SPAIN — copper pack, 1 page (prix in DH: 1500 = 139 €, 2500 = 229 €) */}
+        {tab === 'dt' && <Lp2StatsPanel campaign="dt-es" title="Dar Taje España — Pack cobre (139 € / 229 €)" link="#dar-taje" base="#dar-taje#" />}
 
         {/* ANIMATED (WebP) PAGES 16 DEC — one page per shoe */}
         {tab === 'g16' && ['stephano', 'gs099', 'gs081'].map(p => (
