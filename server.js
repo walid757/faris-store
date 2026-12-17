@@ -466,6 +466,8 @@ LP2_CAMPAIGNS['d08-gs059-fr'] = ['05', '06', '07', '08']
 ;['stephano', 'gs099', 'gs081'].forEach(p => { LP2_CAMPAIGNS['g16-' + p] = ['01', '02'] })
 // Dar Taje Spain (copper pack, #dar-taje): 1 page, orders via /api/orders-es (prix in DH 1500 / 2500)
 LP2_CAMPAIGNS['dt-es'] = ['01']
+// GS099 set of 17 Dec: 4 Arabic pages (#gs099-4pages), price 429 / 690
+LP2_CAMPAIGNS['d17-gs099'] = ['01', '02', '03', '04']
 if (!fs.existsSync(LP2_FILE)) writeJSON(LP2_FILE, { campaigns: {} })
 const lp2Read = () => readJSON(LP2_FILE, { campaigns: {} })
 const lp2Camp = (data, c) => {

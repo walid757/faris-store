@@ -46,3 +46,4 @@
 - 2026-12-17 — New angle page 02 per shoe (Desktop 'Pages GIF 17 dec - 3 zawaya'): A/B links #stephano-ab #gs099-ab #gs081-ab (page 01 GIF 16 Dec vs 02 new angle), direct #<shoe>-17dec.
 - 2026-12-17 — Dar Taje Spain landing page (#dar-taje, LandingDarTaje.jsx): Spanish copper pack 139 € / 2 for 229 €, Spanish phone + postal code, new endpoint /api/orders-es, campaign dt-es, admin tab 🇪🇸 Dar Taje.
 - 2026-12-17 — Dar Taje: delivery notice 'Entrega en unos 10 días' (form box, ticker, success message). Link #dar-taje unchanged.
+- 2026-12-17 — GS099 set 17 Dec: 4 Arabic pages (LandingD17.jsx), one A/B link #gs099-4pages (campaign d17-gs099), price 429/690, admin tab 'Test GS099 17 Dec'.

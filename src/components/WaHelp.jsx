@@ -57,7 +57,7 @@ const CSS = `
 
 // order-form containers of the landing pages: the floating button hides while one is on screen
 // (otherwise it covers the "Adresse" field on phones)
-const FORM_SEL = '.d01-form, .d03-form, .d08-form, .g16-form, .gs-form, .m26-form, .m29-form, .lp-form'
+const FORM_SEL = '.d01-form, .d03-form, .d08-form, .g16-form, .d17-form, .gs-form, .m26-form, .m29-form, .lp-form'
 
 const Icon = ({ size = 22 }) => (
   <svg viewBox="0 0 32 32" width={size} height={size} fill="white" aria-hidden="true">

@@ -278,6 +278,14 @@ export default function AdminPage({ onBack, onThemeChange }) {
             borderRadius: 10, fontFamily: 'Inter,sans-serif', fontWeight: 600 }}>
           🇪🇸 Dar Taje
         </button>
+        <button onClick={() => setTab('d17')}
+          style={{ padding: '8px 14px', fontSize: 12, cursor: 'pointer',
+            background: tab === 'd17' ? `linear-gradient(135deg,${T},#0d3d4a)` : 'transparent',
+            color: tab === 'd17' ? 'white' : '#475569',
+            border: tab === 'd17' ? `1px solid ${T}` : '1px solid transparent',
+            borderRadius: 10, fontFamily: 'Inter,sans-serif', fontWeight: 600 }}>
+          🧪 Test GS099 17 Dec
+        </button>
       </div>
 
       <div style={{ padding: '12px 16px 28px' }}>
@@ -572,6 +580,9 @@ export default function AdminPage({ onBack, onThemeChange }) {
         {tab === 'd08' && ['ar', 'fr'].map(l => (
           <Lp2StatsPanel key={l} campaign={'d08-gs059-' + l} title={'GS059 8 Dec — 4 pages ' + (l === 'ar' ? 'Arabe (1 Darija + 3 Fousha)' : 'Français')} link={'#gs059-' + l} base={'#d08/' + l + '/'} />
         ))}
+
+        {/* GS099 17-DEC A/B TEST TAB (4 AR pages) */}
+        {tab === 'd17' && <Lp2StatsPanel campaign="d17-gs099" title="GS099 17 Dec — 4 pages (01 Jild dakhel · 02 Khiyata · 03 Jild bra · 04 Smila)" link="#gs099-4pages" base="#d17/" />}
 
         {/* DAR TAJE SPAIN — copper pack, 1 page (prix in DH: 1500 = 139 €, 2500 = 229 €) */}
         {tab === 'dt' && <Lp2StatsPanel campaign="dt-es" title="Dar Taje España — Pack cobre (139 € / 229 €)" link="#dar-taje" base="#dar-taje#" />}

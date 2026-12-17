@@ -45,6 +45,17 @@
           if (a[0] === 'gsm' && a[1]) return pre('/products/gs099/mix/' + a[1].slice(0, 3) + '/1.jpg');
           if (a[0] === 'gs' && a[2]) return pre('/products/gs099/' + a[1] + '/' + a[2].slice(0, 2) + '/1.jpg');
           if (h === 'dar-taje') return pre('/products/dartaje/1.webp');
+          if (a[0] === 'd17' && a[1]) return pre('/products/d17/gs099/' + a[1].slice(0, 2) + '/1.webp');
+          if (h === 'gs099-4pages') {
+            var K17 = 'lp2_assigned_d17-gs099', s17 = null;
+            try { s17 = localStorage.getItem(K17) } catch (e) {}
+            if (s17) return pre('/products/d17/gs099/' + s17 + '/1.webp');
+            return fetch('/api/lp2/next?c=d17-gs099').then(function (x) { return x.json() }).then(function (d) {
+              if (!d || !d.lp) return;
+              try { if (!localStorage.getItem(K17)) localStorage.setItem(K17, d.lp) } catch (e) {}
+              pre('/products/d17/gs099/' + d.lp + '/1.webp');
+            }).catch(function () {});
+          }
           var G16 = { 'stephano-16dec': 'stephano', 'gs099-16dec': 'gs099', 'gs081-16dec': 'gs081' };
           if (G16[h]) return pre('/products/g16/' + G16[h] + '/1.webp');
           var G17 = { 'stephano-17dec': 'stephano', 'gs099-17dec': 'gs099', 'gs081-17dec': 'gs081' };
@@ -99,6 +110,7 @@
           else if (a[0] === 'gsm' && a[1]) c = 'gs099-mix';
           else if (a[0] === 'gs' && a[2]) c = 'gs099-' + a[1];
           else if (h === 'dar-taje') c = 'dt-es';
+          else if (h === 'gs099-4pages' || (a[0] === 'd17' && a[1])) c = 'd17-gs099';
           else if (/^(stephano|gs099|gs081)-(16dec|17dec|ab)$/.test(h)) c = 'g16-' + h.split('-')[0];
           else if (/^(stephano|gs099|gs081)-16dec$/.test(h)) c = 'g16-' + h.replace('-16dec', '');
           else if (a[0] === 'g16' && a[1]) c = 'g16-' + a[1];
