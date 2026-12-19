@@ -1,7 +1,8 @@
 import { useEffect, useRef } from 'react'
 
 // ── ANONYMOUS VISITOR BEHAVIOR (landing pages) ────────────────
-// Records what a visitor DOES (image watched, seconds, form steps, erased fields, pauses), never what is typed.
+// Records what a visitor DOES (image watched, seconds, form steps, erased fields, pauses), never what is typed in the order form.
+// Only text kept: the comment a visitor chooses to send from the survey (note).
 // Sent to /api/lp2/track every 10s when something changed, and when the page is hidden. Report: BehaviorPanel.jsx
 // Event codes: i:3 = image 3 · i:form = form · f/w/x:<field> = focus / wrote / erased · o:1|2 = offer · t:42 = size
 //              s = pressed order · e:<field> = error · ok = ordered · h = WhatsApp card shown · wa = WhatsApp pressed
@@ -113,6 +114,8 @@ export default function useBehavior({ on, c, lp, pre, done }) {
     }
     const onBeh = e => { push(String(e.detail)); if (String(e.detail)[0] === 'r') send() }
     window.addEventListener('faris:beh', onBeh)
+    const onNote = e => { st.note = String(e.detail).slice(0, 200); dirty = true; send() }
+    window.addEventListener('faris:note', onNote)
     const onVis = () => {
       prevT = Date.now()
       if (document.visibilityState === 'hidden') { push('q'); send() }
@@ -136,6 +139,7 @@ export default function useBehavior({ on, c, lp, pre, done }) {
       document.removeEventListener('visibilitychange', onVis)
       window.removeEventListener('pagehide', send)
       window.removeEventListener('faris:beh', onBeh)
+      window.removeEventListener('faris:note', onNote)
       add.current = () => {}
     }
   }, [on, c, lp, pre])

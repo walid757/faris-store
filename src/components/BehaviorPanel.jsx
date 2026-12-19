@@ -122,7 +122,7 @@ export default function BehaviorPanel({ campaign, title, ids, dims, imgBase }) {
           <span style={{ color: MUT }}>🟢 دابا فالصفحات: <b style={{ color: 'white' }}>{live}</b></span>
         </div>
         {err && <div style={{ marginTop: 8, color: '#fca5a5' }}>⚠️ {err}</div>}
-        <div style={{ marginTop: 8, fontSize: 12, color: MUT }}>كيتجدد بوحدو كل دقيقة. الزوار بلا أسماء: كنسجلو شنو دارو، ماشي شنو كتبو.</div>
+        <div style={{ marginTop: 8, fontSize: 12, color: MUT }}>كيتجدد بوحدو كل دقيقة. الزوار بلا أسماء: كنسجلو شنو دارو، ماشي شنو كتبو فالفورم.</div>
       </Box>
 
       <Box title="⏰ التقرير بالساعة (ضغط على ساعة باش تشوف التفاصيل)">
@@ -163,6 +163,13 @@ export default function BehaviorPanel({ campaign, title, ids, dims, imgBase }) {
                   <div style={{ width: 165, fontWeight: 700 }}>{REASONS[k]}</div>
                   <Bar v={l.length} max={rows[0][1].length} />
                   <div style={{ width: 74, fontWeight: 800, color: 'white' }}>{l.length} ({pct(l.length, total)})</div>
+                </div>
+              ))}
+              <div style={{ fontWeight: 800, color: 'white', margin: '14px 0 4px' }}>💬 شنو كتبو الزبناء</div>
+              {!sel.some(s => s.note) && <div style={{ color: MUT }}>مازال ما كتب حتى واحد.</div>}
+              {sel.filter(s => s.note).sort((a, b) => b.first - a.first).map(s => (
+                <div key={s.id} style={{ padding: '8px 0', borderTop: `1px solid ${AB2}`, lineHeight: 1.7, overflowWrap: 'anywhere' }}>
+                  «{s.note}» <span style={{ color: MUT, fontSize: 11.5 }}>— {clock(s.first)} · الصفحة {s.lp}</span>
                 </div>
               ))}
             </>

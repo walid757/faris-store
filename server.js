@@ -665,11 +665,11 @@ app.get('/api/admin/lp2-arrive', adminAuth, (req, res) => {
 
 // ── ANONYMOUS VISITOR BEHAVIOR (hourly report, useBehavior.js → BehaviorPanel.jsx) ──
 // data/lp2_behavior.json = { sessions: { '<campaign>|<sid>': { c, lp, first, lastAt, ms, sec, f, ev, last } } }
-// No name, phone, address or IP is stored. Kept 30 days, 5000 visitors max, written to disk at most every 5s.
+// No form text (name, phone, address) or IP is stored; note = optional survey comment. Kept 30 days, 5000 visitors max, written to disk at most every 5s.
 const BEH_FILE = path.join(DATA_DIR, 'lp2_behavior.json')
 const BEH_CAMPAIGNS = ['d08-gs059-ar']
 const BEH_SEC = /^([1-9]|1\d|form)$/, BEH_FIELD = /^(nom|tel|ville|quartier|adresse)$/
-const BEH_CODE = /^(i:([1-9]|1\d|form)|[fwx]:(nom|tel|ville|quartier|adresse)|e:(nom|tel|ville|quartier|adresse|taille)|o:[12]|t:\d{2}|r:(price|shoe|color|trust|page|later)|v|z|s|k|p|q|b|h|wa|ok)$/
+const BEH_CODE = /^(i:([1-9]|1\d|form)|[fwx]:(nom|tel|ville|quartier|adresse)|e:(nom|tel|ville|quartier|adresse|taille)|o:[12]|t:\d{2}|r:(price|shoe|color|trust|page|later|other)|v|z|s|k|p|q|b|h|wa|ok)$/
 const behData = readJSON(BEH_FILE, { sessions: {} })
 let behTimer = null
 const behFlush = () => {
@@ -691,6 +691,8 @@ app.post('/api/lp2/track', (req, res) => {
   const ev = (Array.isArray(b.ev) ? b.ev : []).slice(0, 95).filter(e => Array.isArray(e) && BEH_CODE.test(String(e[1]))).map(e => [behNum(e[0], 3600), String(e[1])])
   const old = behData.sessions[key]
   behData.sessions[key] = { c: b.c, lp: String(b.lp), first: old ? old.first : now, lastAt: now, ms: behNum(b.ms, H), sec, f, ev, last: BEH_SEC.test(String(b.last)) ? String(b.last) : '' }
+  const note = String(b.note || '').replace(/[\u0000-\u001f\u007f]+/g, ' ').trim().slice(0, 200)
+  if (note) behData.sessions[key].note = note
   if (!behTimer) behTimer = setTimeout(behFlush, 5000)
   res.json({ ok: true })
 })

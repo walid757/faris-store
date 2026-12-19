@@ -4,6 +4,7 @@ import React, { useState, useEffect, useRef } from 'react'
 // Shown once per visitor, never to someone who touched a form field or ordered.
 // Triggers: scrolled back up (about one screen) after 10s on the page, or 12s in front of the form without touching it.
 // The back button is NOT blocked on purpose (ad platforms refuse pages that trap the visitor).
+// 'other' opens a short optional comment (event 'faris:note', 200 characters max)
 // Answers go through useBehavior (event 'faris:beh'): v = shown · r:<reason> = answer · z = closed
 export const REASONS = {
   price: '💰 الثمن غالي عليا',
@@ -11,7 +12,8 @@ export const REASONS = {
   color: '🎨 اللون اللي بغيت ما كاينش',
   trust: '🤔 خايف من الجودة',
   page:  '📄 الصفحة ما واضحاش',
-  later: '🕒 غير كنشوف دابا'
+  later: '🕒 غير كنشوف دابا',
+  other: '✏️ سبب آخر'
 }
 const MIN_MS = 10000, FORM_MS = 12000, UP = 0.9
 
@@ -25,15 +27,21 @@ const CSS = `
   .exs-g { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
   .exs-g button { padding:12px 6px; border-radius:12px; border:1.5px solid #ddd; background:#faf7f3; color:#111;
     font-family:inherit; font-size:13.5px; font-weight:700; cursor:pointer; }
+  .exs-g button:last-child { grid-column:1 / -1; }
+  .exs textarea { width:100%; box-sizing:border-box; height:84px; resize:none; padding:11px 12px; margin-bottom:10px; border-radius:12px;
+    border:1.5px solid #ccc; background:#fff; color:#111; font-family:inherit; font-size:16px; outline:none; }
+  .exs textarea:focus { border-color:#c8a27a; }
+  .exs-go:disabled { opacity:.5; }
   .exs-x { position:absolute; top:10px; left:10px; width:32px; height:32px; border-radius:50%; border:none; background:#f1f1f1; color:#555; cursor:pointer; }
   .exs-go { width:100%; padding:13px; border:none; border-radius:12px; background:#c8a27a; color:#1a120a; font-family:inherit; font-size:15px; font-weight:900; cursor:pointer; }
 `
 const beh = code => { try { window.dispatchEvent(new CustomEvent('faris:beh', { detail: code })) } catch {} }
-// random order so the first answers are not favoured ("just looking" stays last)
-const shuffled = () => [...Object.keys(REASONS).filter(k => k !== 'later').map(k => [Math.random(), k]).sort((a, b) => a[0] - b[0]).map(x => x[1]), 'later']
+// random order so the first answers are not favoured ("just looking" and "other" stay last)
+const shuffled = () => [...Object.keys(REASONS).filter(k => k !== 'later' && k !== 'other').map(k => [Math.random(), k]).sort((a, b) => a[0] - b[0]).map(x => x[1]), 'later', 'other']
 
 export default function ExitSurvey({ on, c, pre, done, onOrder }) {
-  const [step, setStep] = useState(0)   // 0 hidden · 1 question · 2 thanks
+  const [step, setStep] = useState(0)   // 0 hidden · 1 question · 2 thanks · 3 comment
+  const [note, setNote] = useState('')
   const [keys] = useState(shuffled)
   const blocked = useRef(false)
 
@@ -89,8 +97,16 @@ export default function ExitSurvey({ on, c, pre, done, onOrder }) {
         <h4>شنو خلاك ما تطلبش؟</h4>
         <p>ضغطة وحدة كتعاونا نحسنو الخدمة 🙏</p>
         <div className="exs-g">
-          {keys.map(k => <button key={k} onClick={() => { beh('r:' + k); setStep(2) }}>{REASONS[k]}</button>)}
+          {keys.map(k => <button key={k} onClick={() => { beh('r:' + k); setStep(k === 'other' ? 3 : 2) }}>{REASONS[k]}</button>)}
         </div>
+      </> : step === 3 ? <>
+        <h4>قول لينا السبب ديالك</h4>
+        <p>كتب اللي بغيتي، كنقراو كلشي 🙏</p>
+        <textarea value={note} maxLength={200} placeholder="كتب هنا..." onChange={e => setNote(e.target.value)} />
+        <button className="exs-go" disabled={!note.trim()} onClick={() => {
+          try { window.dispatchEvent(new CustomEvent('faris:note', { detail: note.trim() })) } catch {}
+          setStep(2)
+        }}>صيفط</button>
       </> : <>
         <h4>شكراً على رأيك 🙏</h4>
         <p>الدفع عند الاستلام، وتقدر تحل الكولي وتقلب قبل ما تخلص.</p>
