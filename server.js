@@ -669,7 +669,7 @@ app.get('/api/admin/lp2-arrive', adminAuth, (req, res) => {
 const BEH_FILE = path.join(DATA_DIR, 'lp2_behavior.json')
 const BEH_CAMPAIGNS = ['d08-gs059-ar']
 const BEH_SEC = /^([1-9]|1\d|form)$/, BEH_FIELD = /^(nom|tel|ville|quartier|adresse)$/
-const BEH_CODE = /^(i:([1-9]|1\d|form)|[fwx]:(nom|tel|ville|quartier|adresse)|e:(nom|tel|ville|quartier|adresse|taille)|o:[12]|t:\d{2}|s|k|p|q|b|h|wa|ok)$/
+const BEH_CODE = /^(i:([1-9]|1\d|form)|[fwx]:(nom|tel|ville|quartier|adresse)|e:(nom|tel|ville|quartier|adresse|taille)|o:[12]|t:\d{2}|r:(price|shoe|color|trust|page|later)|v|z|s|k|p|q|b|h|wa|ok)$/
 const behData = readJSON(BEH_FILE, { sessions: {} })
 let behTimer = null
 const behFlush = () => {
@@ -688,7 +688,7 @@ app.post('/api/lp2/track', (req, res) => {
   const sec = {}, f = {}
   Object.entries(b.sec || {}).slice(0, 20).forEach(([k, v]) => { if (BEH_SEC.test(k)) sec[k] = behNum(v, H) })
   Object.entries(b.f || {}).slice(0, 10).forEach(([k, v]) => { if (BEH_FIELD.test(k) && v) f[k] = { ms: behNum(v.ms, H), w: v.w ? 1 : 0, x: behNum(v.x, 99) } })
-  const ev = (Array.isArray(b.ev) ? b.ev : []).slice(0, 90).filter(e => Array.isArray(e) && BEH_CODE.test(String(e[1]))).map(e => [behNum(e[0], 3600), String(e[1])])
+  const ev = (Array.isArray(b.ev) ? b.ev : []).slice(0, 95).filter(e => Array.isArray(e) && BEH_CODE.test(String(e[1]))).map(e => [behNum(e[0], 3600), String(e[1])])
   const old = behData.sessions[key]
   behData.sessions[key] = { c: b.c, lp: String(b.lp), first: old ? old.first : now, lastAt: now, ms: behNum(b.ms, H), sec, f, ev, last: BEH_SEC.test(String(b.last)) ? String(b.last) : '' }
   if (!behTimer) behTimer = setTimeout(behFlush, 5000)

@@ -5,6 +5,7 @@ import { useEffect, useRef } from 'react'
 // Sent to /api/lp2/track every 10s when something changed, and when the page is hidden. Report: BehaviorPanel.jsx
 // Event codes: i:3 = image 3 · i:form = form · f/w/x:<field> = focus / wrote / erased · o:1|2 = offer · t:42 = size
 //              s = pressed order · e:<field> = error · ok = ordered · h = WhatsApp card shown · wa = WhatsApp pressed
+//              v = survey shown · r:<reason> = survey answer · z = survey closed (ExitSurvey.jsx)
 //              k = sticky button · p = paused 15s inside the form · q = left / switched app · b = came back
 export const OWNER_KEY = 'faris_owner_device'
 const TICK = 500, SEND = 10000, IDLE = 60000, PAUSE = 15000, MAX_EV = 90
@@ -29,7 +30,7 @@ export default function useBehavior({ on, c, lp, pre, done }) {
     const len = {}
 
     const push = code => {
-      if (st.ev.length < MAX_EV) st.ev.push([Math.round(st.ms / 1000), code])
+      if (st.ev.length < MAX_EV || (code[0] === 'r' && st.ev.length < MAX_EV + 5)) st.ev.push([Math.round(st.ms / 1000), code])
       dirty = true
     }
     add.current = push
@@ -110,6 +111,8 @@ export default function useBehavior({ on, c, lp, pre, done }) {
       else if (cl.contains('wah-btn') || cl.contains('wah-go')) push('wa')
       else if (b.closest('.' + pre + '-sticky')) push('k')
     }
+    const onBeh = e => { push(String(e.detail)); if (String(e.detail)[0] === 'r') send() }
+    window.addEventListener('faris:beh', onBeh)
     const onVis = () => {
       prevT = Date.now()
       if (document.visibilityState === 'hidden') { push('q'); send() }
@@ -132,6 +135,7 @@ export default function useBehavior({ on, c, lp, pre, done }) {
       document.removeEventListener('click', onClick, true)
       document.removeEventListener('visibilitychange', onVis)
       window.removeEventListener('pagehide', send)
+      window.removeEventListener('faris:beh', onBeh)
       add.current = () => {}
     }
   }, [on, c, lp, pre])

@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react'
 import { OWNER_KEY } from './useBehavior.js'
+import { REASONS } from './ExitSurvey.jsx'
 
 // ── HOURLY VISITOR BEHAVIOR REPORT (anonymous) ────────────────
 const AD = '#070c18', AB = '#0b1525', AB2 = '#1a2f4a', BAR = '#3987e5', INK = '#e2e8f0', MUT = '#94a3b8'
@@ -29,6 +30,7 @@ const word = code => {
     i: b === 'form' ? '📋 وصل للفورم' : '🖼️ صورة ' + b, f: '👆 دخل لخانة ' + f, w: '✍️ كتب ' + f, x: '🧽 مسح ' + f,
     o: b === '2' ? 'اختار جوج أحذية' : 'اختار حذاء واحد', t: 'اختار المقاس ' + b, s: '🛒 ضغط على زر الطلب', e: '⚠️ غلط فـ' + f,
     ok: '✅ كمل الطلب', h: 'بانت ليه بطاقة الواتساب', wa: '💬 ضغط على الواتساب', k: 'ضغط على «اطلب دابا»',
+    v: 'بانت ليه الاستمارة', r: '🗣️ جاوب: ' + (REASONS[b] || b), z: 'سد الاستمارة',
     p: '⏸️ وقف 15 ثانية', q: '🚪 خرج', b: '↩️ رجع'
   }[a] || code
 }
@@ -147,6 +149,24 @@ export default function BehaviorPanel({ campaign, title, ids, dims, imgBase }) {
       {sel.length > 0 && <>
         <Box title={'📝 الخلاصة — ' + label}>
           {facts.map((f, i) => <div key={i} style={{ padding: '4px 0', lineHeight: 1.7 }}>• {f}</div>)}
+        </Box>
+
+        <Box title={'🗣️ علاش ما طلبوش؟ (جواب الزبناء) — ' + label}>
+          {(() => {
+            const rows = Object.keys(REASONS).map(k => [k, sel.filter(s => has(s, new RegExp('^r:' + k + '$')))]).sort((a, b) => b[1].length - a[1].length)
+            const total = rows.reduce((t, r) => t + r[1].length, 0)
+            return <>
+              <div style={{ color: MUT, marginBottom: 8 }}>بانت لـ {n(/^v$/)} · جاوبو {total} · سدوها {n(/^z$/)}</div>
+              {rows.map(([k, l]) => (
+                <div key={k} title={ids.map(lp => lp + ': ' + l.filter(s => s.lp === lp).length).join(' · ')}
+                  style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '6px 0', borderTop: `1px solid ${AB2}` }}>
+                  <div style={{ width: 165, fontWeight: 700 }}>{REASONS[k]}</div>
+                  <Bar v={l.length} max={rows[0][1].length} />
+                  <div style={{ width: 74, fontWeight: 800, color: 'white' }}>{l.length} ({pct(l.length, total)})</div>
+                </div>
+              ))}
+            </>
+          })()}
         </Box>
 
         {ids.map(lp => {

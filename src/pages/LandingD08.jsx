@@ -3,6 +3,7 @@ import { createOrder, fbPixel, ttPixel } from '../api/client.js'
 import WaHelp from '../components/WaHelp.jsx'
 import { D08_DIMS } from '../data/d08dims.js'
 import useBehavior from '../components/useBehavior.js'
+import ExitSurvey from '../components/ExitSurvey.jsx'
 
 // ── GS059 LANDING PAGES — set of 8 Dec (A/B test, 4 AR + 4 FR) ──
 // Links: #gs059-ar (rotates AR pages 01-04) · #gs059-fr (rotates FR pages 05-08)
@@ -386,6 +387,7 @@ export default function LandingD08({ lang, id }) {
         )}
       </div>
       <WaHelp lang={L} product={NAME} page={c + '/' + lp} done={!!success} soft={L === 'ar'} />
+      <ExitSurvey on={L === 'ar'} c={c} pre="d08" done={!!success} onOrder={goForm} />
     </>
   )
 }

@@ -52,3 +52,4 @@
 - 2026-12-19 — GS059: 2 pairs now 680 (1 = 390, saving 100). Links unchanged.
 - 2026-12-19: GS059 Arabic pages only: WhatsApp help card is now a small bottom bar, shown after 25s without any activity (WaHelp prop soft)
 - 2026-12-19: hourly anonymous visitor behavior report for GS059 Arabic pages (admin tab 👁️, useBehavior.js, BehaviorPanel.jsx, /api/lp2/track)
+- 2026-12-19: one-tap exit survey (6 reasons) on GS059 Arabic pages, answers in admin tab 👁️ (ExitSurvey.jsx)
