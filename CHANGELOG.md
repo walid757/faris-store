@@ -47,3 +47,4 @@
 - 2026-12-17 — Dar Taje Spain landing page (#dar-taje, LandingDarTaje.jsx): Spanish copper pack 139 € / 2 for 229 €, Spanish phone + postal code, new endpoint /api/orders-es, campaign dt-es, admin tab 🇪🇸 Dar Taje.
 - 2026-12-17 — Dar Taje: delivery notice 'Entrega en unos 10 días' (form box, ticker, success message). Link #dar-taje unchanged.
 - 2026-12-17 — GS099 set 17 Dec: 4 Arabic pages (LandingD17.jsx), one A/B link #gs099-4pages (campaign d17-gs099), price 429/690, admin tab 'Test GS099 17 Dec'.
+- 2026-12-19 — GS059: price 390 (2 pairs still 600, saving 180), only Noir; brown images hidden/replaced (NO_BROWN map in LandingD08.jsx). Links unchanged.

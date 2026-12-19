@@ -7,22 +7,29 @@ import { D08_DIMS } from '../data/d08dims.js'
 // Links: #gs059-ar (rotates AR pages 01-04) · #gs059-fr (rotates FR pages 05-08)
 // Page links: #d08/<ar|fr>/<NN>   (AR: 01 Darija · 02,03,04 Fousha · FR: 05-08)
 // Images: public/products/d08/gs059/<lang>/<page>/<n>.jpg (1200px q85)
-// Kept separate from the other landing files so its price (350/600) never touches other models.
+// Kept separate from the other landing files so its price (390/600) never touches other models.
 
 export const D08_LANGS = { 'gs059-ar': 'ar', 'gs059-fr': 'fr' }
 export const D08_PAGE_IDS = { ar: ['01', '02', '03', '04'], fr: ['05', '06', '07', '08'] }
 export const D08_CAMPAIGN = l => 'd08-gs059-' + l
 
 const NAME   = 'GS059'
-const COLORS = { ar: [['Noir', 'أسود'], ['Marron', 'بني']], fr: [['Noir', 'Noir'], ['Marron', 'Marron']] }
+const COLORS = { ar: [['Noir', 'أسود']], fr: [['Noir', 'Noir']] }
 const SIZES  = [39, 40, 41, 42, 43, 44]
-const OFFERS = [{ qty: 1, prix: 350 }, { qty: 2, prix: 600 }]
+const OFFERS = [{ qty: 1, prix: 390 }, { qty: 2, prix: 600 }]
+
+// 19 Dec: only Noir is sold. Images showing the brown shoe are hidden (null) or replaced by the black delivery image of another page.
+// To bring Marron back: empty this map and add Marron to COLORS.
+const NO_BROWN = {
+  '01': { 5: '02/5' }, '02': { 4: null }, '03': { 4: null }, '04': { 4: null },
+  '05': { 5: '07/5' }, '06': { 4: null }, '07': { 4: null }, '08': { 4: null }
+}
 
 const TXT = {
   ar: {
     dir: 'rtl',
     one: 'حذاء واحد', two: 'جوج أحذية', cur: 'درهم',
-    save: 'وفر 100 درهم',
+    save: 'وفر 180 درهم',
     title: <>اطلب <span>الحذاء ديالك</span> دابا</>,
     sub: 'الدفع عند الاستلام · التوصيل لجميع المدن',
     color: 'اللون', size: 'المقاس', shoe: i => 'الحذاء ' + (i === 0 ? 'الأول' : 'الثاني'),
@@ -40,7 +47,7 @@ const TXT = {
   fr: {
     dir: 'ltr',
     one: '1 paire', two: '2 paires', cur: 'DH',
-    save: 'Économisez 100 DH',
+    save: 'Économisez 180 DH',
     title: <>Commandez <span>votre paire</span> maintenant</>,
     sub: 'Paiement à la livraison · Livraison partout au Maroc',
     color: 'Couleur', size: 'Pointure', shoe: i => (i === 0 ? '1ʳᵉ' : '2ᵉ') + ' paire',
@@ -149,9 +156,15 @@ export default function LandingD08({ lang, id }) {
   const c      = D08_CAMPAIGN(L)
   const dims   = D08_DIMS[L]
   const lp     = dims[id] ? id : D08_PAGE_IDS[L][0]
-  const imgs   = dims[lp]
+  const imgs   = dims[lp].map((d, i) => {
+    const r = (NO_BROWN[lp] || {})[i + 1]
+    if (r === null) return null
+    if (!r) return [...d, `${lp}/${i + 1}`]
+    const [rp, rn] = r.split('/')
+    return [...dims[rp][rn - 1], r]
+  }).filter(Boolean)
   const key    = c + '_' + lp
-  const imgBase = `/products/d08/gs059/${L}/${lp}/`
+  const imgBase = `/products/d08/gs059/${L}/`
   const pxName  = `${NAME} ${L.toUpperCase()} ${lp}`
 
   const [offer,    setOffer]    = useState(0)
@@ -290,8 +303,8 @@ export default function LandingD08({ lang, id }) {
             </div>
           </div>
 
-          {imgs.map(([w, h], i) => (
-            <img key={i} className="d08-img" src={`${imgBase}${i + 1}.jpg`}
+          {imgs.map(([w, h, f], i) => (
+            <img key={i} className="d08-img" src={`${imgBase}${f}.jpg`}
               width={w} height={h} alt={`${NAME} ${i + 1}`}
               loading={i < 2 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : 'auto'} decoding="async" />
           ))}
