@@ -7,7 +7,7 @@ import { D08_DIMS } from '../data/d08dims.js'
 // Links: #gs059-ar (rotates AR pages 01-04) · #gs059-fr (rotates FR pages 05-08)
 // Page links: #d08/<ar|fr>/<NN>   (AR: 01 Darija · 02,03,04 Fousha · FR: 05-08)
 // Images: public/products/d08/gs059/<lang>/<page>/<n>.jpg (1200px q85)
-// Kept separate from the other landing files so its price (390/600) never touches other models.
+// Kept separate from the other landing files so its price (390/680) never touches other models.
 
 export const D08_LANGS = { 'gs059-ar': 'ar', 'gs059-fr': 'fr' }
 export const D08_PAGE_IDS = { ar: ['01', '02', '03', '04'], fr: ['05', '06', '07', '08'] }
@@ -16,13 +16,13 @@ export const D08_CAMPAIGN = l => 'd08-gs059-' + l
 const NAME   = 'GS059'
 const COLORS = { ar: [['Noir', 'أسود']], fr: [['Noir', 'Noir']] }
 const SIZES  = [39, 40, 41, 42, 43, 44]
-const OFFERS = [{ qty: 1, prix: 390 }, { qty: 2, prix: 600 }]
+const OFFERS = [{ qty: 1, prix: 390 }, { qty: 2, prix: 680 }]
 
 const TXT = {
   ar: {
     dir: 'rtl',
     one: 'حذاء واحد', two: 'جوج أحذية', cur: 'درهم',
-    save: 'وفر 180 درهم',
+    save: 'وفر 100 درهم',
     title: <>اطلب <span>الحذاء ديالك</span> دابا</>,
     sub: 'الدفع عند الاستلام · التوصيل لجميع المدن',
     color: 'اللون', size: 'المقاس', shoe: i => 'الحذاء ' + (i === 0 ? 'الأول' : 'الثاني'),
@@ -40,7 +40,7 @@ const TXT = {
   fr: {
     dir: 'ltr',
     one: '1 paire', two: '2 paires', cur: 'DH',
-    save: 'Économisez 180 DH',
+    save: 'Économisez 100 DH',
     title: <>Commandez <span>votre paire</span> maintenant</>,
     sub: 'Paiement à la livraison · Livraison partout au Maroc',
     color: 'Couleur', size: 'Pointure', shoe: i => (i === 0 ? '1ʳᵉ' : '2ᵉ') + ' paire',
