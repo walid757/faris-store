@@ -51,3 +51,4 @@
 - 2026-12-19 — GS059: all page images restored as before (user request); only the form changed: Noir only, 390 / 600.
 - 2026-12-19 — GS059: 2 pairs now 680 (1 = 390, saving 100). Links unchanged.
 - 2026-12-19: GS059 Arabic pages only: WhatsApp help card is now a small bottom bar, shown after 25s without any activity (WaHelp prop soft)
+- 2026-12-19: hourly anonymous visitor behavior report for GS059 Arabic pages (admin tab 👁️, useBehavior.js, BehaviorPanel.jsx, /api/lp2/track)

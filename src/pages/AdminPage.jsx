@@ -10,6 +10,8 @@ import WaStatsPanel from '../components/WaStatsPanel.jsx'
 import { M26_MODELS, M26_IDS } from './LandingM26.jsx'
 import { M29_MODELS, M29_IDS } from './LandingM29.jsx'
 import { D01_MODELS, D01_IDS } from './LandingD01.jsx'
+import BehaviorPanel from '../components/BehaviorPanel.jsx'
+import { D08_DIMS } from '../data/d08dims.js'
 
 const AD = '#070c18'
 const AB = '#0b1525'
@@ -285,6 +287,14 @@ export default function AdminPage({ onBack, onThemeChange }) {
             border: tab === 'd17' ? `1px solid ${T}` : '1px solid transparent',
             borderRadius: 10, fontFamily: 'Inter,sans-serif', fontWeight: 600 }}>
           🧪 Test GS099 17 Dec
+        </button>
+        <button onClick={() => setTab('spy')}
+          style={{ padding: '8px 14px', fontSize: 12, cursor: 'pointer',
+            background: tab === 'spy' ? `linear-gradient(135deg,${T},#0d3d4a)` : 'transparent',
+            color: tab === 'spy' ? 'white' : '#475569',
+            border: tab === 'spy' ? `1px solid ${T}` : '1px solid transparent',
+            borderRadius: 10, fontFamily: 'Inter,sans-serif', fontWeight: 600 }}>
+          👁️ تتبع الزبناء GS059
         </button>
       </div>
 
@@ -606,6 +616,9 @@ export default function AdminPage({ onBack, onThemeChange }) {
         {tab === 'm29' && M29_IDS.map(m => (
           <Lp2StatsPanel key={m} campaign={'m29-' + m} title={M29_MODELS[m].name + ' — 3 pages (1 Darija + 2 Fousha)'} link={'#' + m} base={'#m29/' + m + '/'} />
         ))}
+
+        {/* VISITOR BEHAVIOR, HOUR BY HOUR — GS059 Arabic pages */}
+        {tab === 'spy' && <BehaviorPanel campaign="d08-gs059-ar" title="GS059 العربية — شنو كيديرو الزبناء" ids={['01', '02', '03', '04']} dims={D08_DIMS.ar} imgBase="/products/d08/gs059/ar/" />}
 
         {/* WHATSAPP CLICKS TAB */}
         {tab === 'wa' && <WaStatsPanel />}

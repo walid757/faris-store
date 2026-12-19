@@ -663,6 +663,45 @@ app.get('/api/admin/lp2-arrive', adminAuth, (req, res) => {
   res.json({ arrived: camp.arrived, visits: Math.max(0, lp2Visits(camp) - (camp.arrivedBase || 0)), since: camp.arrivedSince })
 })
 
+// ── ANONYMOUS VISITOR BEHAVIOR (hourly report, useBehavior.js → BehaviorPanel.jsx) ──
+// data/lp2_behavior.json = { sessions: { '<campaign>|<sid>': { c, lp, first, lastAt, ms, sec, f, ev, last } } }
+// No name, phone, address or IP is stored. Kept 30 days, 5000 visitors max, written to disk at most every 5s.
+const BEH_FILE = path.join(DATA_DIR, 'lp2_behavior.json')
+const BEH_CAMPAIGNS = ['d08-gs059-ar']
+const BEH_SEC = /^([1-9]|1\d|form)$/, BEH_FIELD = /^(nom|tel|ville|quartier|adresse)$/
+const BEH_CODE = /^(i:([1-9]|1\d|form)|[fwx]:(nom|tel|ville|quartier|adresse)|e:(nom|tel|ville|quartier|adresse|taille)|o:[12]|t:\d{2}|s|k|p|q|b|h|wa|ok)$/
+const behData = readJSON(BEH_FILE, { sessions: {} })
+let behTimer = null
+const behFlush = () => {
+  behTimer = null
+  const all = behData.sessions, keys = Object.keys(all), old = Date.now() - 30 * 24 * 3600 * 1000
+  const live = keys.filter(k => all[k].lastAt > old).sort((a, b) => all[b].lastAt - all[a].lastAt).slice(0, 5000)
+  if (live.length < keys.length) { const s = {}; live.forEach(k => { s[k] = all[k] }); behData.sessions = s }
+  try { fs.writeFileSync(BEH_FILE, JSON.stringify(behData)) } catch (e) { console.error('[BEHAVIOR]', e.message) }
+}
+const behNum = (n, max) => Math.max(0, Math.min(max, Math.round(Number(n)) || 0))
+
+app.post('/api/lp2/track', (req, res) => {
+  const b = req.body || {}
+  if (!BEH_CAMPAIGNS.includes(b.c) || !lp2Valid(b.c, b.lp) || !/^[a-z0-9]{12,24}$/.test(String(b.sid))) return res.status(400).json({ error: 'invalid' })
+  const H = 3600 * 1000, key = b.c + '|' + b.sid, now = Date.now()
+  const sec = {}, f = {}
+  Object.entries(b.sec || {}).slice(0, 20).forEach(([k, v]) => { if (BEH_SEC.test(k)) sec[k] = behNum(v, H) })
+  Object.entries(b.f || {}).slice(0, 10).forEach(([k, v]) => { if (BEH_FIELD.test(k) && v) f[k] = { ms: behNum(v.ms, H), w: v.w ? 1 : 0, x: behNum(v.x, 99) } })
+  const ev = (Array.isArray(b.ev) ? b.ev : []).slice(0, 90).filter(e => Array.isArray(e) && BEH_CODE.test(String(e[1]))).map(e => [behNum(e[0], 3600), String(e[1])])
+  const old = behData.sessions[key]
+  behData.sessions[key] = { c: b.c, lp: String(b.lp), first: old ? old.first : now, lastAt: now, ms: behNum(b.ms, H), sec, f, ev, last: BEH_SEC.test(String(b.last)) ? String(b.last) : '' }
+  if (!behTimer) behTimer = setTimeout(behFlush, 5000)
+  res.json({ ok: true })
+})
+
+app.get('/api/admin/lp2-behavior', adminAuth, (req, res) => {
+  const c = String(req.query.c || '')
+  if (!BEH_CAMPAIGNS.includes(c)) return res.status(400).json({ error: 'invalid' })
+  res.json({ sessions: Object.entries(behData.sessions).filter(([, s]) => s.c === c).map(([, s], i) => ({ id: i, ago: Date.now() - s.lastAt, ...s })) })
+})
+process.on('SIGTERM', () => { if (behTimer) behFlush(); process.exit(0) })
+
 // ── SERVE FRONTEND ────────────────────────────────────────────
 const distPath = path.join(__dirname, 'dist')
 if (fs.existsSync(distPath)) {
