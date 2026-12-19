@@ -48,3 +48,4 @@
 - 2026-12-17 — Dar Taje: delivery notice 'Entrega en unos 10 días' (form box, ticker, success message). Link #dar-taje unchanged.
 - 2026-12-17 — GS099 set 17 Dec: 4 Arabic pages (LandingD17.jsx), one A/B link #gs099-4pages (campaign d17-gs099), price 429/690, admin tab 'Test GS099 17 Dec'.
 - 2026-12-19 — GS059: price 390 (2 pairs still 600, saving 180), only Noir; brown images hidden/replaced (NO_BROWN map in LandingD08.jsx). Links unchanged.
+- 2026-12-19 — GS059: all page images restored as before (user request); only the form changed: Noir only, 390 / 600.
