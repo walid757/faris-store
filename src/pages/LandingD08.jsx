@@ -382,7 +382,7 @@ export default function LandingD08({ lang, id }) {
           <div className="d08-sticky"><button onClick={goForm}>{T.sticky(o.prix)}</button></div>
         )}
       </div>
-      <WaHelp lang={L} product={NAME} page={c + '/' + lp} done={!!success} />
+      <WaHelp lang={L} product={NAME} page={c + '/' + lp} done={!!success} soft={L === 'ar'} />
     </>
   )
 }

@@ -53,6 +53,13 @@ const CSS = `
     padding:13px 16px; border-radius:12px; font-weight:800; font-size:15px; box-shadow:0 4px 16px rgba(37,211,102,.4); }
   .wah-num { margin-top:9px; font-size:12px; color:#888; direction:ltr; }
   .wah-btn.wah-off { opacity:0; pointer-events:none; transform:translateY(20px); animation:none; transition:opacity .2s ease, transform .2s ease; }
+  .wah-mini { display:flex; align-items:center; gap:10px; padding:8px 10px; border-radius:14px; border-top-width:3px; text-align:start; }
+  .wah-mini.wah-low { bottom:10px; }
+  .wah-mini > div:not(.wah-num), .wah-mini p, .wah-mini .wah-num { display:none; }
+  .wah-mini h4 { flex:1; margin:0; font-size:14px; }
+  .wah-mini .wah-go { padding:9px 12px; font-size:0; gap:0; }
+  .wah-mini .wah-go::after { content:'WhatsApp'; font-size:13px; margin-inline-start:7px; }
+  .wah-mini .wah-x { position:static; order:3; flex:none; }
 `
 
 // order-form containers of the landing pages: the floating button hides while one is on screen
@@ -72,7 +79,7 @@ const track = (page, type) => {
   } catch {}
 }
 
-export default function WaHelp({ lang = 'ar', product = 'Faris', page = 'home', done = false }) {
+export default function WaHelp({ lang = 'ar', product = 'Faris', page = 'home', done = false, soft = false }) {
   const T = TXT[lang] || TXT.ar
   const [show, setShow] = useState(false)
   const shown = useRef(false)
@@ -106,6 +113,19 @@ export default function WaHelp({ lang = 'ar', product = 'Faris', page = 'home', 
     }
   }, [page])
 
+  // soft mode: every key / tap restarts the 25s, so the card never interrupts a customer who is still typing
+  useEffect(() => {
+    if (!soft) return
+    const again = () => {
+      if (!timer.current || shown.current) return
+      clearTimeout(timer.current)
+      timer.current = setTimeout(open, HELP_DELAY)
+    }
+    const evs = ['input', 'focusin', 'pointerdown', 'scroll']
+    evs.forEach(n => document.addEventListener(n, again, { passive: true }))
+    return () => evs.forEach(n => document.removeEventListener(n, again))
+  }, [page, soft])
+
   useEffect(() => { if (done) { clearTimeout(timer.current); setShow(false) } }, [done])
 
   // hide the floating button while the order form is visible
@@ -124,7 +144,7 @@ export default function WaHelp({ lang = 'ar', product = 'Faris', page = 'home', 
     <>
       <style>{CSS}</style>
       {show && !done && (
-        <div className="wah-card" dir={T.dir} role="dialog">
+        <div className={'wah-card' + (soft ? ' wah-mini' : '') + (soft && formOn ? ' wah-low' : '')} dir={T.dir} role="dialog">
           <button className="wah-x" style={T.dir === 'rtl' ? { left: 10 } : { right: 10 }}
             onClick={() => setShow(false)} aria-label="close">✕</button>
           <div style={{ fontSize: 34 }}>🤝</div>

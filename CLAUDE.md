@@ -82,3 +82,4 @@ Never install a new npm package without asking me first.- Session 2026-11-20 —
 - 2026-12-19 — GS059 (#gs059-ar / #gs059-fr): price 390, user gave no 2-pair price so 600 kept (saving text 180), Marron removed from COLORS, images with the brown shoe hidden via NO_BROWN map (files kept). User did not name the model; GS059 assumed (last model besides GS099/Stéphano/GS081, had Noir+Marron).
 - 2026-12-19 later — GS059: user wants ALL page images kept as they are (NO_BROWN map removed); only the form color choice = Noir. Lesson: do not touch images when asked only about color/price.
 - 2026-12-19 — GS059 final price: 390 / 2 for 680 (user said 'جائزة 53' = GS059 by voice typing), saving 100, Noir only.
+- 2026-12-19 — GS059 AR only: WaHelp.jsx prop 'soft' (idle 25s + small bottom bar, does not cover the form); other models keep the big card. lp2 stats are cumulative, no per-day split. Direct page links are #d08/ar/01 (not #d08/gs059/ar/01, which falls back to page 01).

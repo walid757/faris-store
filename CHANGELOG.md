@@ -50,3 +50,4 @@
 - 2026-12-19 — GS059: price 390 (2 pairs still 600, saving 180), only Noir; brown images hidden/replaced (NO_BROWN map in LandingD08.jsx). Links unchanged.
 - 2026-12-19 — GS059: all page images restored as before (user request); only the form changed: Noir only, 390 / 600.
 - 2026-12-19 — GS059: 2 pairs now 680 (1 = 390, saving 100). Links unchanged.
+- 2026-12-19: GS059 Arabic pages only: WhatsApp help card is now a small bottom bar, shown after 25s without any activity (WaHelp prop soft)
