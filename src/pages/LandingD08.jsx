@@ -20,14 +20,14 @@ export const D08_2P = { link: 'gs059-2pages', campaign: 'd08-gs059-ar2', ids: ['
 const NAME   = 'GS059'
 const COLORS = { ar: [['Noir', 'أسود']], fr: [['Noir', 'Noir']] }
 const SIZES  = [39, 40, 41, 42, 43, 44]
-const OFFERS = [{ qty: 1, prix: 350 }, { qty: 2, prix: 600 }]
+const OFFERS = [{ qty: 1, prix: 350, old: 420 }, { qty: 2, prix: 600 }]
 
 const TXT = {
   ar: {
     dir: 'rtl',
     one: 'حذاء واحد', two: 'جوج أحذية', cur: 'درهم',
     save: 'وفر 100 درهم',
-    promo: ['عرض حصري محدود', 'ابتداءً من اليوم 20/12/2026'],
+    promo: ['عرض حصري محدود', 'ابتداءً من يوم 20/12/2026'],
     title: <>اطلب <span>الحذاء ديالك</span> دابا</>,
     sub: 'الدفع عند الاستلام · التوصيل لجميع المدن',
     color: 'اللون', size: 'المقاس', shoe: i => 'الحذاء ' + (i === 0 ? 'الأول' : 'الثاني'),
@@ -109,7 +109,21 @@ const CSS = `
   .d08-h { text-align:center; font-size:22px; font-weight:900; margin:0 0 4px; }
   .d08-h span { color:${GOLD}; }
   .d08-sub { text-align:center; font-size:13px; color:#a8998a; margin-bottom:16px; }
-  .d08-promo { text-align:center; background:#c0392b; color:#fff; border-radius:12px; padding:9px 10px; margin-bottom:20px; font-size:17px; font-weight:900; }
+  .d08-promo { position:relative; overflow:hidden; animation:d08Glow 2s ease-in-out infinite; text-align:center; background:#c0392b; color:#fff; border-radius:12px; padding:9px 10px; margin-bottom:20px; font-size:17px; font-weight:900; }
+  .d08-promo::after { content:''; position:absolute; top:0; bottom:0; left:0; width:45%; pointer-events:none;
+    background:linear-gradient(100deg, transparent, rgba(255,255,255,.45), transparent); transform:translateX(-120%); animation:d08Shine 3s ease-in-out infinite; }
+  .d08-promo i { display:inline-block; font-style:normal; transform-origin:50% 90%; animation:d08Fire .7s ease-in-out infinite alternate; }
+  .d08-old { position:relative; display:inline-block; font-size:16px; font-weight:800; opacity:.75; padding:0 4px; margin-top:3px; text-decoration:line-through #d11f0c 2px; }
+  .d08-old::after { content:''; position:absolute; left:0; right:0; top:48%; height:3px; border-radius:3px; background:#d11f0c;
+    transform:rotate(-9deg) scaleX(1); transform-origin:100% 50%; animation:d08Strike 3s ease-in-out infinite; }
+  .d08-sticky .d08-old { margin:0 10px 0 0; }
+  .d08-offer .d08-old { display:table; margin:4px auto 0; font-size:18px; }
+  .d08-offer .d08-new { animation:d08Pop 3s ease-in-out infinite; }
+  @keyframes d08Glow { 0%,100% { box-shadow:0 0 0 0 rgba(231,76,60,.55) } 50% { box-shadow:0 0 22px 3px rgba(231,76,60,.55) } }
+  @keyframes d08Shine { 0%,35% { transform:translateX(-120%) } 80%,100% { transform:translateX(340%) } }
+  @keyframes d08Fire { from { transform:scale(1) rotate(-6deg) } to { transform:scale(1.18) rotate(6deg) } }
+  @keyframes d08Strike { 0%,8% { transform:rotate(-9deg) scaleX(0) } 28%,100% { transform:rotate(-9deg) scaleX(1) } }
+  @keyframes d08Pop { 0%,24%,56%,100% { transform:scale(1) } 38% { transform:scale(1.16) } }
   .d08-promo small { display:block; font-size:13px; font-weight:700; opacity:.95; }
   .d08-offers { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:16px; }
   .d08-offer { position:relative; border:1.5px solid ${LINE}; border-radius:14px; padding:12px 8px;
@@ -147,7 +161,7 @@ const CSS = `
     animation:d08Tick 16s linear infinite; }
   .d08-ticker .d08-track span { display:inline-flex; align-items:center; gap:6px; }
   @keyframes d08Tick { from { transform:translateX(0) } to { transform:translateX(50%) } }
-  @media (prefers-reduced-motion: reduce) { .d08-ticker .d08-track, .d08-cta { animation:none; } }
+  @media (prefers-reduced-motion: reduce) { .d08-ticker .d08-track, .d08-cta, .d08-promo, .d08-promo::after, .d08-promo i, .d08-old::after, .d08-new { animation:none !important; } }
 `
 
 export default function LandingD08({ lang, id }) {
@@ -320,13 +334,14 @@ export default function LandingD08({ lang, id }) {
                   <div className="d08-h">{T.title}</div>
                   <div className="d08-sub">{T.sub}</div>
 
-                  <div className="d08-promo">🔥 {T.promo[0]}<small>{T.promo[1]}</small></div>
+                  <div className="d08-promo"><i>🔥</i> {T.promo[0]} <i>🔥</i><small>{T.promo[1]}</small></div>
                   <div className="d08-offers">
                     {OFFERS.map((of, i) => (
                       <button key={i} className={'d08-offer' + (offer === i ? ' on' : '')} onClick={() => setOffer(i)}>
                         {i === 1 && <span className="d08-save">{T.save}</span>}
                         <span style={{ fontSize: 13, fontWeight: 700 }}>{i === 0 ? T.one : T.two}</span>
-                        <b>{of.prix} {T.cur}</b>
+                        {of.old && <span className="d08-old">{of.old} {T.cur}</span>}
+                        <b className={of.old ? 'd08-new' : ''}>{of.prix} {T.cur}</b>
                       </button>
                     ))}
                   </div>
@@ -390,7 +405,7 @@ export default function LandingD08({ lang, id }) {
         </div>
 
         {showSticky && !success && (
-          <div className="d08-sticky"><button onClick={goForm}>{T.sticky(o.prix)}</button></div>
+          <div className="d08-sticky"><button onClick={goForm}>{T.sticky(o.prix)}{o.old && <span className="d08-old">{o.old}</span>}</button></div>
         )}
       </div>
       <WaHelp lang={L} product={NAME} page={c + '/' + lp} done={!!success} soft={L === 'ar'} />
