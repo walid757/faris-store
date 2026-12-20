@@ -15,7 +15,7 @@ import LandingM26, { M26_MODELS, M26_PAGE_IDS, M26_CAMPAIGN } from './pages/Land
 import LandingM29, { M29_MODELS, M29_PAGE_IDS, M29_CAMPAIGN } from './pages/LandingM29.jsx'
 import LandingD01, { D01_MODELS, D01_PAGE_IDS, D01_CAMPAIGN } from './pages/LandingD01.jsx'
 import LandingD03, { D03_LANGS, D03_PAGE_IDS, D03_CAMPAIGN } from './pages/LandingD03.jsx'
-import LandingD08, { D08_LANGS, D08_PAGE_IDS, D08_CAMPAIGN } from './pages/LandingD08.jsx'
+import LandingD08, { D08_LANGS, D08_PAGE_IDS, D08_CAMPAIGN, D08_2P } from './pages/LandingD08.jsx'
 import LandingDarTaje from './pages/LandingDarTaje.jsx'
 import LandingD17, { D17_LINK, D17_PAGE_IDS, D17_CAMPAIGN } from './pages/LandingD17.jsx'
 import LandingG16, { G16_LINKS, G16_AB, G16_LINKS17, G16_PAGE_IDS, G16_CAMPAIGN } from './pages/LandingG16.jsx'
@@ -41,6 +41,7 @@ const getPage = () => {
   if (hash.startsWith('#d03/'))    return 'd03'
   if (Object.prototype.hasOwnProperty.call(D08_LANGS, hash.slice(1))) return 'd08rot'
   if (hash.startsWith('#d08/'))    return 'd08'
+  if (hash === '#' + D08_2P.link)  return 'd08rot2'
   if (Object.prototype.hasOwnProperty.call(G16_LINKS, hash.slice(1))) return 'g16'
   if (hash.startsWith('#g16/'))    return 'g16p'
   if (Object.prototype.hasOwnProperty.call(G16_AB, hash.slice(1))) return 'g16ab'
@@ -146,6 +147,8 @@ export default function App() {
     const [, dl, did] = window.location.hash.split('/')
     return <LandingD03 key={dl + did} lang={dl} id={(did || '').slice(0, 2)} />
   }
+
+  if (page === 'd08rot2') return <LpRotator2 key="d08-2p" campaign={D08_2P.campaign} base="#d08/ar/" ids={D08_2P.ids} />
 
   if (page === 'd08rot') {
     const dl = D08_LANGS[window.location.hash.slice(1)]

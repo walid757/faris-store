@@ -14,6 +14,8 @@ import ExitSurvey from '../components/ExitSurvey.jsx'
 export const D08_LANGS = { 'gs059-ar': 'ar', 'gs059-fr': 'fr' }
 export const D08_PAGE_IDS = { ar: ['01', '02', '03', '04'], fr: ['05', '06', '07', '08'] }
 export const D08_CAMPAIGN = l => 'd08-gs059-' + l
+// 20 Dec: own campaign + link #gs059-2pages (pages 09, 10 only), old links unchanged
+export const D08_2P = { link: 'gs059-2pages', campaign: 'd08-gs059-ar2', ids: ['09', '10'] }
 
 const NAME   = 'GS059'
 const COLORS = { ar: [['Noir', 'أسود']], fr: [['Noir', 'Noir']] }
@@ -148,7 +150,7 @@ export default function LandingD08({ lang, id }) {
   const L      = lang === 'fr' ? 'fr' : 'ar'
   const T      = TXT[L]
   const COLS   = COLORS[L]
-  const c      = D08_CAMPAIGN(L)
+  const c      = L === 'ar' && D08_2P.ids.includes(id) ? D08_2P.campaign : D08_CAMPAIGN(L)
   const dims   = D08_DIMS[L]
   const lp     = dims[id] ? id : D08_PAGE_IDS[L][0]
   const imgs   = dims[lp]

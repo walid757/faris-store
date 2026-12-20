@@ -22,6 +22,7 @@ export default function AdminPage({ onBack, onThemeChange }) {
   const [auth,        setAuth]        = useState(!!sessionStorage.getItem('faris_admin_token'))
   const [pass,        setPass]        = useState('')
   const [tab,         setTab]         = useState('orders')
+  const [spyNew,      setSpyNew]      = useState(true)
   const [orders,      setOrders]      = useState([])
   const [blocked,     setBlocked]     = useState([])
   const [stats,       setStats]       = useState({})
@@ -591,6 +592,8 @@ export default function AdminPage({ onBack, onThemeChange }) {
           <Lp2StatsPanel key={l} campaign={'d08-gs059-' + l} title={'GS059 8 Dec — 4 pages ' + (l === 'ar' ? 'Arabe (1 Darija + 3 Fousha)' : 'Français')} link={'#gs059-' + l} base={'#d08/' + l + '/'} />
         ))}
 
+        {tab === 'd08' && <Lp2StatsPanel campaign="d08-gs059-ar2" title="GS059 20 Dec — 2 pages noir (09 Darija · 10 Fousha)" link="#gs059-2pages" base="#d08/ar/" />}
+
         {/* GS099 17-DEC A/B TEST TAB (4 AR pages) */}
         {tab === 'd17' && <Lp2StatsPanel campaign="d17-gs099" title="GS099 17 Dec — 4 pages (01 Jild dakhel · 02 Khiyata · 03 Jild bra · 04 Smila)" link="#gs099-4pages" base="#d17/" />}
 
@@ -618,7 +621,16 @@ export default function AdminPage({ onBack, onThemeChange }) {
         ))}
 
         {/* VISITOR BEHAVIOR, HOUR BY HOUR — GS059 Arabic pages */}
-        {tab === 'spy' && <BehaviorPanel campaign="d08-gs059-ar" title="GS059 العربية — شنو كيديرو الزبناء" ids={['01', '02', '03', '04']} dims={D08_DIMS.ar} imgBase="/products/d08/gs059/ar/" />}
+        {tab === 'spy' && (
+          <div dir="rtl" style={{ display: 'flex', gap: 8, marginBottom: 12 }}>
+            {[[true, '🆕 2 صفحات جداد (09 و10)'], [false, 'الصفحات القدام (01–04)']].map(([v, t]) => (
+              <button key={t} onClick={() => setSpyNew(v)} style={{ padding: '9px 14px', fontSize: 13, fontWeight: 700, cursor: 'pointer', borderRadius: 10,
+                background: spyNew === v ? T : AB, color: 'white', border: `1px solid ${AB2}`, fontFamily: 'Tajawal,Inter,sans-serif' }}>{t}</button>
+            ))}
+          </div>
+        )}
+        {tab === 'spy' && spyNew && <BehaviorPanel campaign="d08-gs059-ar2" title="GS059 — 2 صفحات جداد (20 دجنبر)" ids={['09', '10']} dims={D08_DIMS.ar} imgBase="/products/d08/gs059/ar/" />}
+        {tab === 'spy' && !spyNew && <BehaviorPanel campaign="d08-gs059-ar" title="GS059 العربية — شنو كيديرو الزبناء" ids={['01', '02', '03', '04']} dims={D08_DIMS.ar} imgBase="/products/d08/gs059/ar/" />}
 
         {/* WHATSAPP CLICKS TAB */}
         {tab === 'wa' && <WaStatsPanel />}

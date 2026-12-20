@@ -461,6 +461,8 @@ const LP2_CAMPAIGNS = {
 // GS059 set of 8 Dec: 4 Arabic pages 01-04 (#gs059-ar) + 4 French pages 05-08 (#gs059-fr), price 350 / 600
 LP2_CAMPAIGNS['d08-gs059-ar'] = ['01', '02', '03', '04']
 LP2_CAMPAIGNS['d08-gs059-fr'] = ['05', '06', '07', '08']
+// GS059 20 Dec: 2 pages from the best black photos (#gs059-2pages), price 390 / 680
+LP2_CAMPAIGNS['d08-gs059-ar2'] = ['09', '10']
 ;['stephano', 'gs099', 'gs081'].forEach(p => { LP2_CAMPAIGNS['g16-' + p] = ['01'] })
 // 17 Dec: new angle page 02 per shoe, A/B with page 01 (links #stephano-ab · #gs099-ab · #gs081-ab)
 ;['stephano', 'gs099', 'gs081'].forEach(p => { LP2_CAMPAIGNS['g16-' + p] = ['01', '02'] })
@@ -667,7 +669,7 @@ app.get('/api/admin/lp2-arrive', adminAuth, (req, res) => {
 // data/lp2_behavior.json = { sessions: { '<campaign>|<sid>': { c, lp, first, lastAt, ms, sec, f, ev, last } } }
 // No form text (name, phone, address) or IP is stored; note = optional survey comment. Kept 30 days, 5000 visitors max, written to disk at most every 5s.
 const BEH_FILE = path.join(DATA_DIR, 'lp2_behavior.json')
-const BEH_CAMPAIGNS = ['d08-gs059-ar']
+const BEH_CAMPAIGNS = ['d08-gs059-ar', 'd08-gs059-ar2']
 const BEH_SEC = /^([1-9]|1\d|form)$/, BEH_FIELD = /^(nom|tel|ville|quartier|adresse)$/
 const BEH_CODE = /^(i:([1-9]|1\d|form)|[fwx]:(nom|tel|ville|quartier|adresse)|e:(nom|tel|ville|quartier|adresse|taille)|o:[12]|t:\d{2}|r:(price|shoe|color|trust|page|later|other)|v|z|s|k|p|q|b|h|wa|ok)$/
 const behData = readJSON(BEH_FILE, { sessions: {} })
