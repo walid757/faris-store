@@ -57,3 +57,4 @@
 - 2026-12-20: GS059 two new black-only pages 09 (Darija) + 10 (Fousha) from the most watched photos, link #gs059-2pages, own stats
 - 2026-12-20: page 10 rebuilt: opener 'صُنع بإتقان' (96% kept scrolling) instead of 'الأناقة في كل خطوة' (32% left there)
 - 2026-12-20: link #gs059-ar now rotates only the 2 new pages 09 + 10 (old pages 01-04 on direct links)
+- 2026-12-20: GS059 price 350 / 600 + banner 'عرض حصري محدود ابتداءً من اليوم 20/12/2026' (form + ticker, AR + FR)

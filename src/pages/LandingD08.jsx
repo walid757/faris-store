@@ -9,7 +9,7 @@ import ExitSurvey from '../components/ExitSurvey.jsx'
 // Links: #gs059-ar (rotates AR pages 01-04) · #gs059-fr (rotates FR pages 05-08)
 // Page links: #d08/<ar|fr>/<NN>   (AR: 01 Darija · 02,03,04 Fousha · FR: 05-08)
 // Images: public/products/d08/gs059/<lang>/<page>/<n>.jpg (1200px q85)
-// Kept separate from the other landing files so its price (390/680) never touches other models.
+// Kept separate from the other landing files so its price (350/600) never touches other models.
 
 export const D08_LANGS = { 'gs059-ar': 'ar', 'gs059-fr': 'fr' }
 export const D08_PAGE_IDS = { ar: ['01', '02', '03', '04'], fr: ['05', '06', '07', '08'] }
@@ -20,13 +20,14 @@ export const D08_2P = { link: 'gs059-2pages', campaign: 'd08-gs059-ar2', ids: ['
 const NAME   = 'GS059'
 const COLORS = { ar: [['Noir', 'أسود']], fr: [['Noir', 'Noir']] }
 const SIZES  = [39, 40, 41, 42, 43, 44]
-const OFFERS = [{ qty: 1, prix: 390 }, { qty: 2, prix: 680 }]
+const OFFERS = [{ qty: 1, prix: 350 }, { qty: 2, prix: 600 }]
 
 const TXT = {
   ar: {
     dir: 'rtl',
     one: 'حذاء واحد', two: 'جوج أحذية', cur: 'درهم',
     save: 'وفر 100 درهم',
+    promo: ['عرض حصري محدود', 'ابتداءً من اليوم 20/12/2026'],
     title: <>اطلب <span>الحذاء ديالك</span> دابا</>,
     sub: 'الدفع عند الاستلام · التوصيل لجميع المدن',
     color: 'اللون', size: 'المقاس', shoe: i => 'الحذاء ' + (i === 0 ? 'الأول' : 'الثاني'),
@@ -45,6 +46,7 @@ const TXT = {
     dir: 'ltr',
     one: '1 paire', two: '2 paires', cur: 'DH',
     save: 'Économisez 100 DH',
+    promo: ['Offre exclusive limitée', 'à partir du 20/12/2026'],
     title: <>Commandez <span>votre paire</span> maintenant</>,
     sub: 'Paiement à la livraison · Livraison partout au Maroc',
     color: 'Couleur', size: 'Pointure', shoe: i => (i === 0 ? '1ʳᵉ' : '2ᵉ') + ' paire',
@@ -107,6 +109,8 @@ const CSS = `
   .d08-h { text-align:center; font-size:22px; font-weight:900; margin:0 0 4px; }
   .d08-h span { color:${GOLD}; }
   .d08-sub { text-align:center; font-size:13px; color:#a8998a; margin-bottom:16px; }
+  .d08-promo { text-align:center; background:#c0392b; color:#fff; border-radius:12px; padding:9px 10px; margin-bottom:20px; font-size:17px; font-weight:900; }
+  .d08-promo small { display:block; font-size:13px; font-weight:700; opacity:.95; }
   .d08-offers { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:16px; }
   .d08-offer { position:relative; border:1.5px solid ${LINE}; border-radius:14px; padding:12px 8px;
     text-align:center; cursor:pointer; background:#000; color:#f3ece4; font-family:inherit; }
@@ -290,9 +294,9 @@ export default function LandingD08({ lang, id }) {
         <div className="d08-wrap">
 
           {/* ticker banner: free delivery · pay on delivery · open the parcel */}
-          <div className="d08-ticker" aria-label={T.ticker.join(' · ')}>
+          <div className="d08-ticker" aria-label={[...T.promo, ...T.ticker].join(' · ')}>
             <div className="d08-track" aria-hidden="true">
-              {[0, 1, 2, 3].flatMap(k => T.ticker.map((t, i) => <span key={k + '-' + i}>{t}</span>))}
+              {[0, 1, 2, 3].flatMap(k => ['🔥 ' + T.promo.join(' '), ...T.ticker].map((t, i) => <span key={k + '-' + i}>{t}</span>))}
             </div>
           </div>
 
@@ -316,6 +320,7 @@ export default function LandingD08({ lang, id }) {
                   <div className="d08-h">{T.title}</div>
                   <div className="d08-sub">{T.sub}</div>
 
+                  <div className="d08-promo">🔥 {T.promo[0]}<small>{T.promo[1]}</small></div>
                   <div className="d08-offers">
                     {OFFERS.map((of, i) => (
                       <button key={i} className={'d08-offer' + (offer === i ? ' on' : '')} onClick={() => setOffer(i)}>
