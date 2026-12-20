@@ -55,3 +55,4 @@
 - 2026-12-19: one-tap exit survey (6 reasons) on GS059 Arabic pages, answers in admin tab 👁️ (ExitSurvey.jsx)
 - 2026-12-19: survey option 7 'سبب آخر' with a short comment, shown in admin under 💬 شنو كتبو الزبناء
 - 2026-12-20: GS059 two new black-only pages 09 (Darija) + 10 (Fousha) from the most watched photos, link #gs059-2pages, own stats
+- 2026-12-20: page 10 rebuilt: opener 'صُنع بإتقان' (96% kept scrolling) instead of 'الأناقة في كل خطوة' (32% left there)
