@@ -68,7 +68,7 @@
             'gs058': ['d01-gs058', '/products/d01/gs058/'], 'gs376': ['m29-gs376', '/products/m29/gs376/'],
             'gs099': ['gs099-mix', '/products/gs099/mix/'],
             'gs059-2pages': ['d08-gs059-ar2', '/products/d08/gs059/ar/'],
-            'gs059-ar': ['d08-gs059-ar', '/products/d08/gs059/ar/'], 'gs059-fr': ['d08-gs059-fr', '/products/d08/gs059/fr/'],
+            'gs059-ar': ['d08-gs059-ar2', '/products/d08/gs059/ar/'], 'gs059-fr': ['d08-gs059-fr', '/products/d08/gs059/fr/'],
             'gs-ar': ['gs099-ar', '/products/gs099/ar/'], 'gs-fr': ['gs099-fr', '/products/gs099/fr/']
           };
           ['gs101', 'gs102', 'gs103', 'gs104', 'gs105', 'gs106', 'gs107', 'gs0441'].forEach(function (m) { R[m] = ['m26-' + m, '/products/m26/' + m + '/'] });
@@ -102,7 +102,7 @@
           var h = location.hash.slice(1), a = h.split('/'), c = null;
           var one = { 'gs099-ar': 'd03-gs099-ar', 'gs099-fr': 'd03-gs099-fr', 'gs058': 'd01-gs058', 'gs376': 'm29-gs376',
             'gs099': 'gs099-mix', 'gs-ar': 'gs099-ar', 'gs-fr': 'gs099-fr',
-            'gs059-2pages': 'd08-gs059-ar2', 'gs059-ar': 'd08-gs059-ar', 'gs059-fr': 'd08-gs059-fr' };
+            'gs059-2pages': 'd08-gs059-ar2', 'gs059-ar': 'd08-gs059-ar2', 'gs059-fr': 'd08-gs059-fr' };
           ['gs101', 'gs102', 'gs103', 'gs104', 'gs105', 'gs106', 'gs107', 'gs0441'].forEach(function (m) { one[m] = 'm26-' + m });
           if (one[h]) c = one[h];
           else if (a[0] === 'd03' && a[2]) c = 'd03-gs099-' + a[1];

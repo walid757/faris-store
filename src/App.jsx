@@ -39,6 +39,8 @@ const getPage = () => {
   if (hash.startsWith('#d01/'))    return 'd01'
   if (Object.prototype.hasOwnProperty.call(D03_LANGS, hash.slice(1))) return 'd03rot'
   if (hash.startsWith('#d03/'))    return 'd03'
+  // the running ad link #gs059-ar now shows the 2 new pages (09, 10); pages 01-04 stay on their direct links
+  if (hash === '#gs059-ar')        return 'd08rot2'
   if (Object.prototype.hasOwnProperty.call(D08_LANGS, hash.slice(1))) return 'd08rot'
   if (hash.startsWith('#d08/'))    return 'd08'
   if (hash === '#' + D08_2P.link)  return 'd08rot2'
