@@ -20,7 +20,7 @@ export const D08_2P = { link: 'gs059-2pages', campaign: 'd08-gs059-ar2', ids: ['
 const NAME   = 'GS059'
 const COLORS = { ar: [['Noir', 'أسود']], fr: [['Noir', 'Noir']] }
 const SIZES  = [39, 40, 41, 42, 43, 44]
-const OFFERS = [{ qty: 1, prix: 350, old: 420 }, { qty: 2, prix: 600 }]
+const OFFERS = [{ qty: 1, prix: 390, old: 420 }, { qty: 2, prix: 680 }]
 
 const TXT = {
   ar: {

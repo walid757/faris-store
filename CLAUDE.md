@@ -91,3 +91,5 @@ Never install a new npm package without asking me first.- Session 2026-11-20 —
 - 2026-12-20 — User runs the ad on the OLD link: #gs059-ar now = pages 09 + 10 (campaign d08-gs059-ar2), same as #gs059-2pages. Pages 01-04 only via #d08/ar/01..04. To go back: remove the '#gs059-ar' line in App.jsx getPage + the two ar2 mappings in index.html.
 - 2026-12-20 ~15:00 — GS059 price back to 350 / 2 for 600 (all GS059 pages AR + FR), saving 100, dated offer 20/12/2026 in T.promo (LandingD08.jsx). Compare orders before/after this time when reporting.
 - 2026-12-20 — GS059: old price 420 struck (OFFERS[0].old, user's figure; GS059 was 350 then 390 on this site before), animated strike/pop/shine in LandingD08.jsx CSS; static line-through kept so 420 is never shown unstruck.
+- 2026-12-21 — GS059: user asked to run the 4-page link again; #gs059-ar = pages 01-04 (d08-gs059-ar), 2-pages campaign d08-gs059-ar2 stopped (#gs059-2pages → 4 pages too). Pages 09/10 only via #d08/ar/09|10.
+- 2026-12-21 — GS059 price back to 390 / 2 for 680 (user said only 390; 680 = previous 2-pair price), 420 struck kept, saving 100.

@@ -39,8 +39,7 @@ const getPage = () => {
   if (hash.startsWith('#d01/'))    return 'd01'
   if (Object.prototype.hasOwnProperty.call(D03_LANGS, hash.slice(1))) return 'd03rot'
   if (hash.startsWith('#d03/'))    return 'd03'
-  // the running ad link #gs059-ar now shows the 2 new pages (09, 10); pages 01-04 stay on their direct links
-  if (hash === '#gs059-ar')        return 'd08rot2'
+  // 21 Dec: #gs059-ar back to the 4 pages (01-04); the 2-pages link is stopped and shows the same 4 pages
   if (Object.prototype.hasOwnProperty.call(D08_LANGS, hash.slice(1))) return 'd08rot'
   if (hash.startsWith('#d08/'))    return 'd08'
   if (hash === '#' + D08_2P.link)  return 'd08rot2'
@@ -150,7 +149,7 @@ export default function App() {
     return <LandingD03 key={dl + did} lang={dl} id={(did || '').slice(0, 2)} />
   }
 
-  if (page === 'd08rot2') return <LpRotator2 key="d08-2p" campaign={D08_2P.campaign} base="#d08/ar/" ids={D08_2P.ids} />
+  if (page === 'd08rot2') return <LpRotator2 key="d08ar" campaign={D08_CAMPAIGN('ar')} base="#d08/ar/" ids={D08_PAGE_IDS.ar} />
 
   if (page === 'd08rot') {
     const dl = D08_LANGS[window.location.hash.slice(1)]

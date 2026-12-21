@@ -59,3 +59,5 @@
 - 2026-12-20: link #gs059-ar now rotates only the 2 new pages 09 + 10 (old pages 01-04 on direct links)
 - 2026-12-20: GS059 price 350 / 600 + banner 'عرض حصري محدود ابتداءً من اليوم 20/12/2026' (form + ticker, AR + FR)
 - 2026-12-20: GS059 animated struck price 420 → 350 (form + sticky button) and animated offer banner
+- 2026-12-21: GS059 #gs059-ar back to the 4 pages 01-04 (campaign d08-gs059-ar); 2-pages link stopped (#gs059-2pages now shows the same 4 pages)
+- 2026-12-21: GS059 price back to 390 / 2 for 680 (old 420 still struck)

@@ -589,10 +589,10 @@ export default function AdminPage({ onBack, onThemeChange }) {
 
         {/* GS059 8-DEC A/B TEST TAB (4 AR + 4 FR) */}
         {tab === 'd08' && ['ar', 'fr'].map(l => (
-          <Lp2StatsPanel key={l} campaign={'d08-gs059-' + l} title={'GS059 8 Dec — 4 pages ' + (l === 'ar' ? 'Arabe (1 Darija + 3 Fousha) — anciennes pages, hors lien' : 'Français')} link={l === 'ar' ? '#d08/ar/01' : '#gs059-' + l} base={'#d08/' + l + '/'} />
+          <Lp2StatsPanel key={l} campaign={'d08-gs059-' + l} title={'GS059 8 Dec — 4 pages ' + (l === 'ar' ? 'Arabe (1 Darija + 3 Fousha) — lien actif (21 Dec)' : 'Français')} link={'#gs059-' + l} base={'#d08/' + l + '/'} />
         ))}
 
-        {tab === 'd08' && <Lp2StatsPanel campaign="d08-gs059-ar2" title="GS059 20 Dec — 2 pages noir (09 Darija · 10 Fousha)" link="#gs059-ar" base="#d08/ar/" />}
+        {tab === 'd08' && <Lp2StatsPanel campaign="d08-gs059-ar2" title="GS059 20 Dec — 2 pages noir (09 · 10) — arrêté le 21 Dec" link="#d08/ar/09" base="#d08/ar/" />}
 
         {/* GS099 17-DEC A/B TEST TAB (4 AR pages) */}
         {tab === 'd17' && <Lp2StatsPanel campaign="d17-gs099" title="GS099 17 Dec — 4 pages (01 Jild dakhel · 02 Khiyata · 03 Jild bra · 04 Smila)" link="#gs099-4pages" base="#d17/" />}
